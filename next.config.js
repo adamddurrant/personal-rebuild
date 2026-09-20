@@ -20,6 +20,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/index",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/blog/webflow-vs-seo",
         destination: "/blog/webflow-for-seo",
         permanent: true,
