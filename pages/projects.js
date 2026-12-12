@@ -41,6 +41,14 @@ export default function Projects() {
           <p className={util.description}>{description}</p>
           <ul className={util.list}>
             <ProjectTile
+              image='selectle'
+              title='Selectle: Wordle for CSS Selectors'
+              content='A daily puzzle for front-end devs: build the CSS selector that picks exactly the highlighted HTML, in six tries. Every puzzle is checked by a script that tries every possible answer, so there are no cheap shortcuts.'
+              type='Web game · JavaScript · Playwright · Side Project'
+              date='2026-12-12'
+              url='https://selectle.vercel.app/'
+            />
+            <ProjectTile
               image='qr-guardian'
               title='A Smarter Way to Scan QR Codes'
               content='Why this doesn&apos;t exist already, I do not know - A QR code scanner with security analysis, link preview and risk assessment for anti-quishing.'
