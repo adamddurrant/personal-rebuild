@@ -1,4 +1,5 @@
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import GoArrow from "../../components/goArrow";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/cjs/styles/prism";
 import React from "react";
 import styles from "../../pages/blog/index.module.css";
@@ -279,7 +280,7 @@ export default function Blogpost({ postData, more = [] }) {
                 </p>
                 <div className={styles.authorCardActions}>
                   <Link href='/about' className={util.primaryButton}>
-                    More about me <span aria-hidden='true'>→</span>
+                    More about me <GoArrow />
                   </Link>
                   <button
                     type='button'
@@ -297,7 +298,7 @@ export default function Blogpost({ postData, more = [] }) {
                 <div className={styles.moreHead}>
                   <h2 id='keep-reading'>Keep reading</h2>
                   <Link scroll={false} href='/blog' className={styles.moreAll}>
-                    All writing <span aria-hidden='true'>→</span>
+                    All writing <GoArrow />
                   </Link>
                 </div>
                 <ul className={styles.moreGrid}>

@@ -1,4 +1,5 @@
 import Head from "next/head";
+import GoArrow from "../components/goArrow";
 import Link from "next/link";
 const { Client } = require("@notionhq/client");
 import { request } from "../lib/datocms";
@@ -220,7 +221,7 @@ export default function Home({ data, readingList, toolsList, posts }) {
             </p>
             <div className={styles.actions}>
               <Link href='/about' className={util.primaryButton}>
-                More about me <span aria-hidden='true'>→</span>
+                More about me <GoArrow />
               </Link>
               <button type='button' className={util.secondaryButton} onClick={openContact}>
                 Get in touch

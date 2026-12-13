@@ -1204,16 +1204,10 @@ a:focus-visible .goArrow::after,
   background: var(--gray12);
   border: 1px solid var(--gray12);
 }
-.primaryButton span {
-  transition: translate var(--dur) var(--ease-spring);
-}
 .primaryButton:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
-}
-.primaryButton:hover span {
-  translate: 3px 0;
 }
 .secondaryButton {
   color: var(--gray12);
@@ -1229,4 +1223,21 @@ a:focus-visible .goArrow::after,
 .primaryButton:active,
 .secondaryButton:active {
   scale: 0.96;
+}
+/* In a pill button the arrow sits in a round chip near the right edge, tinted
+   from the button's own text colour, since the accent would vanish on the
+   button's hover fill. The slide is the same as everywhere else. */
+.primaryButton .goArrow,
+.secondaryButton .goArrow {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 -0.625rem 0 0;
+  border-radius: var(--radius-pill);
+  color: inherit;
+  background: color-mix(in oklch, currentColor 16%, transparent);
+}
+.primaryButton:is(:hover, :focus-visible) .goArrow,
+.secondaryButton:is(:hover, :focus-visible) .goArrow {
+  color: inherit;
+  background: color-mix(in oklch, currentColor 20%, transparent);
 }

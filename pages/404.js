@@ -1,4 +1,5 @@
 // pages/404.js
+import GoArrow from "../components/goArrow";
 import Head from "next/head";
 import Link from "next/link";
 import util from "../styles/util.module.css";
@@ -25,7 +26,7 @@ export default function Custom404() {
           </p>
           <div className={styles.actions}>
             <Link href='/' className={util.primaryButton}>
-              Go to Home <span aria-hidden='true'>→</span>
+              Go to Home <GoArrow />
             </Link>
             <Link href='/blog' className={util.secondaryButton}>
               Read the blog
