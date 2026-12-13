@@ -220,6 +220,10 @@
   .row[aria-current="page"] .icon {
     color: var(--accent);
   }
+  .toggleRow {
+    --toggle-label-size: var(--text-base);
+    --toggle-label-color: var(--gray12);
+  }
   .rowLabel {
     flex: 1;
     font-size: var(--text-base);

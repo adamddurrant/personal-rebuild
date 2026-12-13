@@ -1,5 +1,5 @@
 import styles from "../components/menu.module.css";
-import { ThemeChanger } from "./theme";
+import { ThemeToggle } from "./theme";
 import Logo from "./logo";
 import NavLink from "./navLink";
 import Contact from "./contact";
@@ -17,53 +17,72 @@ export default function Menu() {
           </div>
 
           <nav className={styles.nav} aria-label='Main'>
-            <NavLink svg='recents' href='/' label='Home' shortcut='1' />
-            <NavLink svg='about' href='/about' label='About' shortcut='2' />
+            <div className={styles.group}>
+              <NavLink svg='recents' href='/' label='Home' shortcut='1' />
+              <NavLink svg='about' href='/about' label='About' shortcut='2' />
+              <NavLink
+                svg='projects'
+                href='/projects'
+                label='Projects'
+                shortcut='3'
+              />
+              <NavLink
+                svg='heart'
+                href='/testimonials'
+                label='Kind Words'
+                shortcut='4'
+              />
+            </div>
 
-            <NavLink
-              svg='projects'
-              href='/projects'
-              label='Projects'
-              shortcut='3'
-            />
-            <NavLink
-              svg='heart'
-              href='/testimonials'
-              label='Kind Words'
-              shortcut='4'
-            />
-            <p className={styles.divider}>Resources</p>
-            <NavLink svg='pencil' href='/blog' label='Writing' shortcut='5' />
-            <NavLink
-              svg='reading'
-              href='/reading-list'
-              label='Reading List'
-              shortcut='6'
-            />
-            <NavLink
-              svg='newsletters'
-              href='/tools'
-              label='Tools'
-              shortcut='7'
-            />
-            <NavLink
-              svg='podcasts'
-              href='/podcasts'
-              label='Podcasts'
-              shortcut='8'
-            />
-            <p className={styles.divider}>Connect</p>
-            <Contact svg='chat' label='Contact' shortcut='9' />
-            <NavLink
-              svg='linkedin'
-              href='https://www.linkedin.com/in/adam-durrant/'
-              label='Linkedin'
-              shortcut='0'
-              external
-            />
+            <div
+              className={styles.group}
+              role='group'
+              aria-labelledby='nav-resources'
+            >
+              <p className={styles.groupLabel} id='nav-resources'>
+                Resources
+              </p>
+              <NavLink svg='pencil' href='/blog' label='Writing' shortcut='5' />
+              <NavLink
+                svg='reading'
+                href='/reading-list'
+                label='Reading List'
+                shortcut='6'
+              />
+              <NavLink
+                svg='newsletters'
+                href='/tools'
+                label='Tools'
+                shortcut='7'
+              />
+              <NavLink
+                svg='podcasts'
+                href='/podcasts'
+                label='Podcasts'
+                shortcut='8'
+              />
+            </div>
+
+            <div
+              className={styles.group}
+              role='group'
+              aria-labelledby='nav-connect'
+            >
+              <p className={styles.groupLabel} id='nav-connect'>
+                Connect
+              </p>
+              <Contact svg='chat' label='Contact' shortcut='9' />
+              <NavLink
+                svg='linkedin'
+                href='https://www.linkedin.com/in/adam-durrant/'
+                label='Linkedin'
+                shortcut='0'
+                external
+              />
+            </div>
           </nav>
         </div>
-        <ThemeChanger />
+        <ThemeToggle className={styles.themeRow} />
       </div>
       <TopBar />
       <TabBar />

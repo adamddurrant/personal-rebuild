@@ -1,85 +1,118 @@
-.tabs {
-  --tab-w: 74px;
-  display: grid;
-  grid-template-columns: repeat(3, var(--tab-w));
-  position: relative;
-  background: var(--glassWell);
-  box-shadow: var(--glassWellShadow);
-  padding: 3px;
-  border-radius: var(--radius-md);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-}
+/* Dark mode switch (theme.js). A row button: label, then a small track whose
+   knob slides across and turns from a sun into a moon. The theme itself
+   changes with a circular reveal spreading out from the knob (globals.css).
+   Callers can set --toggle-label-size and --toggle-label-color. */
 
-.wide {
-  --tab-w: 1fr;
-  width: 100%;
-}
-
-/* Visually hidden but still reachable with the keyboard (arrow keys). */
-.input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  width: 1px;
-  height: 1px;
-}
-
-.tab {
-  position: relative;
-  z-index: 2;
+.toggle {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
-  justify-content: center;
-  height: 1.875rem;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--gray11);
-  border-radius: calc(var(--radius-md) - 3px);
+  width: 100%;
   cursor: pointer;
-  transition: color var(--dur-fast) ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.wide .tab {
-  height: 2.5rem;
-  font-size: var(--text-sm);
-}
-.input:checked + .tab {
-  color: var(--gray12);
-}
-.input:focus-visible + .tab {
+.toggle:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-.glider {
+.label {
+  flex: 1;
+  font-size: var(--toggle-label-size, var(--text-sm));
+  font-weight: 460;
+  color: var(--toggle-label-color, var(--menuLabel));
+}
+
+/* ---------- Track ---------- */
+
+.track {
+  --w: 2.875rem;
+  --h: 1.625rem;
+  --pad: 0.1875rem;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--radius-pill);
+  background: light-dark(oklch(0% 0 0 / 0.1), oklch(0% 0 0 / 0.34));
+  box-shadow: var(--glassWellShadow);
+}
+
+/* ---------- Knob ---------- */
+
+.knob {
   position: absolute;
-  z-index: 1;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / 3);
-  background: var(--navGlass);
-  border: 0.5px solid var(--navGlassBorder);
-  box-shadow: var(--navGlassShadow), inset 0 1px 0 var(--navGlassInner);
-  -webkit-backdrop-filter: var(--navGlassFilter);
-  backdrop-filter: var(--navGlassFilter);
-  border-radius: calc(var(--radius-md) - 3px);
-  opacity: 0;
-  /* Springy, liquid settle */
-  transition: translate 0.42s cubic-bezier(0.34, 1.32, 0.42, 1),
-    opacity var(--dur) ease, background 0.3s ease, box-shadow 0.3s ease;
+  top: var(--pad);
+  left: var(--pad);
+  display: grid;
+  place-items: center;
+  width: calc(var(--h) - var(--pad) * 2);
+  height: calc(var(--h) - var(--pad) * 2);
+  border-radius: 50%;
+  /* Daylight: a white knob with an orange sun. Night: a dark knob with a
+     pale moon. light-dark() follows the theme, so both snapshots of the
+     reveal show the right one. */
+  background: light-dark(oklch(100% 0 0), oklch(33% 0.008 85));
+  color: light-dark(var(--accent), oklch(93% 0.035 85));
+  box-shadow: 0 1px 2px oklch(0% 0 0 / 0.16), 0 3px 8px -2px oklch(0% 0 0 / 0.18);
 }
-.tabs[data-value] .glider {
-  opacity: 1;
+.toggle[aria-checked="true"] .knob {
+  translate: calc(var(--w) - var(--h)) 0;
 }
-.tabs[data-value="dark"] .glider {
-  translate: 100% 0;
-}
-.tabs[data-value="system"] .glider {
-  translate: 200% 0;
+.toggle:active .knob {
+  scale: 0.9;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .glider {
-    transition: translate 0.15s linear, opacity 0.15s linear;
-  }
+/* The sun's disc. A circular bite slides in from the right to make the
+   moon: --bite is the bite's centre, registered so it can glide. */
+@property --bite {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 170%;
+}
+.orb {
+  grid-area: 1 / 1;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: currentColor;
+  --bite: 170%;
+  -webkit-mask: radial-gradient(circle at var(--bite) 30%, transparent 0.3125rem, #000 calc(0.3125rem + 0.5px));
+  mask: radial-gradient(circle at var(--bite) 30%, transparent 0.3125rem, #000 calc(0.3125rem + 0.5px));
+}
+.toggle[aria-checked="true"] .orb {
+  --bite: 78%;
+  scale: 1.2;
+}
+
+/* Eight short rays around the sun, which fold away at night. */
+.rays {
+  grid-area: 1 / 1;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -6deg, currentColor 0 12deg, transparent 12deg 45deg);
+  -webkit-mask: radial-gradient(circle, transparent 0.4375rem, #000 calc(0.4375rem + 0.5px));
+  mask: radial-gradient(circle, transparent 0.4375rem, #000 calc(0.4375rem + 0.5px));
+}
+.toggle[aria-checked="true"] .rays {
+  opacity: 0;
+  scale: 0.5;
+  rotate: -90deg;
+}
+
+/* Motion only once the real theme is known, so nothing slides on load. */
+.toggle[data-ready] .knob {
+  transition: translate 0.5s var(--ease-spring), scale var(--dur-fast) var(--ease-spring),
+    background-color var(--dur) ease, color var(--dur) ease;
+}
+.toggle[data-ready] .orb {
+  transition: --bite 0.5s var(--ease-in-out), scale 0.5s var(--ease-spring);
+}
+.toggle[data-ready] .rays {
+  transition: opacity var(--dur) ease, scale 0.5s var(--ease-spring), rotate 0.5s var(--ease-out);
 }

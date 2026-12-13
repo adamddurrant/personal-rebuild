@@ -1,15 +1,9 @@
 import { useTheme } from "next-themes";
-import React, { useEffect, useId, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import styles from "../components/theme.module.css";
 
-const OPTIONS = [
-  ["light", "Light"],
-  ["dark", "Dark"],
-  ["system", "Auto"],
-];
-
-// Switch theme with a circular reveal spreading from the chosen option, using
+// Switch theme with a circular reveal spreading from the switch's knob, using
 // a View Transition (CSS in globals.css). Falls back to an instant switch.
 function switchTheme(setTheme, value, from) {
   const root = document.documentElement;
@@ -32,41 +26,34 @@ function switchTheme(setTheme, value, from) {
   t.finished.catch(() => {}).finally(() => root.classList.remove("theme-reveal"));
 }
 
-// Light / Dark / Auto segmented control with a sliding glass thumb.
-// `wide` stretches it to fill its container (used in the phone More sheet).
-export const ThemeChanger = ({ wide }) => {
-  const { theme, setTheme } = useTheme();
-  const id = useId();
-  // The theme is only known in the browser; render nothing selected until then.
+// Dark mode switch. The knob slides across and morphs from a sun into a moon
+// while the new theme spreads out in a circle from it. The whole row (label
+// and switch) is the button; callers style the row with `className`.
+// Until someone flips it, the site follows their device setting.
+export const ThemeToggle = ({ className = "", label = "Dark mode" }) => {
+  const { resolvedTheme, setTheme } = useTheme();
+  const knob = useRef(null);
+  // The theme is only known in the browser; hold the knob still until then.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const current = mounted ? theme : undefined;
+  const dark = mounted && resolvedTheme === "dark";
 
   return (
-    <div
-      className={styles.tabs + (wide ? " " + styles.wide : "")}
-      role='radiogroup'
-      aria-label='Theme'
-      data-value={current}
+    <button
+      type='button'
+      role='switch'
+      aria-checked={dark}
+      className={styles.toggle + " " + className}
+      data-ready={mounted || undefined}
+      onClick={() => switchTheme(setTheme, dark ? "light" : "dark", knob.current)}
     >
-      {OPTIONS.map(([value, label]) => (
-        <React.Fragment key={value}>
-          <input
-            className={styles.input}
-            type='radio'
-            id={id + value}
-            name={id}
-            onChange={(e) =>
-              switchTheme(setTheme, value, e.target.nextElementSibling)
-            }
-            checked={current === value}
-          />
-          <label className={styles.tab} htmlFor={id + value}>
-            {label}
-          </label>
-        </React.Fragment>
-      ))}
-      <span className={styles.glider} aria-hidden='true'></span>
-    </div>
+      <span className={styles.label}>{label}</span>
+      <span className={styles.track} aria-hidden='true'>
+        <span className={styles.knob} ref={knob}>
+          <span className={styles.rays} />
+          <span className={styles.orb} />
+        </span>
+      </span>
+    </button>
   );
 };

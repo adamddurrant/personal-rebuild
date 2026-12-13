@@ -37,24 +37,42 @@
   padding: 1.125rem 0 1.25rem 0.5rem;
 }
 
-/* Section label: "• Resources". The dot is the accent's one quiet outing here. */
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1.25rem 0 0.375rem 0.875rem;
+/* Sections. Each group after the first starts with a hairline and a little
+   air, then a small header, so the menu reads as three chunks. Headers line
+   up with the row icons. */
+.group + .group {
+  position: relative;
+  margin-top: 0.75rem;
+  padding-top: 0.875rem;
+}
+.group + .group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  right: 0.5rem;
+  border-top: 1px solid var(--hairline-strong);
+}
+.groupLabel {
+  padding: 0 0.75rem 0.25rem;
   font-size: var(--text-xs);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   color: var(--gray10);
 }
-.divider::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.85;
+
+/* Dark mode row at the foot of the sidebar, shaped like a nav row. */
+.themeRow {
+  gap: 0.75rem;
+  height: 2.75rem;
+  padding: 0 0.5rem 0 0.75rem;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur) ease;
 }
+.themeRow:hover {
+  background: var(--glassWell);
+}
+
 .upper {
   overflow-y: visible;
   overflow-x: hidden;

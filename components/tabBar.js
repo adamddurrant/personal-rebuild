@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import styles from "./tabBar.module.css";
-import { ThemeChanger } from "./theme";
+import { ThemeToggle } from "./theme";
 import { openContact } from "./contact";
 
 const TABS = [
@@ -187,7 +187,11 @@ export default function TabBar() {
           </ul>
 
           <p className={styles.groupLabel}>Appearance</p>
-          <ThemeChanger wide />
+          <ul className={styles.group}>
+            <li>
+              <ThemeToggle className={styles.row + " " + styles.toggleRow} />
+            </li>
+          </ul>
         </div>
       </dialog>
     </>
