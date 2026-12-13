@@ -14,7 +14,6 @@ import Head from "next/head";
 import Link from "next/link";
 import authorImage from "../../public/me/adam-durrant.jpg";
 import toast from "react-hot-toast";
-import { openContact } from "../../components/contact";
 
 const copy = (text) =>
   navigator.clipboard.writeText(text).then(
@@ -262,39 +261,9 @@ export default function Blogpost({ postData, more = [] }) {
             </div>
           </div>
 
-          <footer className={styles.articleEnd}>
-            <div className={styles.authorCard}>
-              <NextImage
-                src={authorImage}
-                alt=''
-                width={64}
-                height={64}
-                className={styles.authorCardAvatar}
-              />
-              <div>
-                <p className={styles.authorCardLabel}>Written by</p>
-                <p className={styles.authorCardName}>Adam Durrant</p>
-                <p className={styles.authorCardBio}>
-                  Former SEO consultant turned full-stack developer. I write
-                  about the things I learn along the way.
-                </p>
-                <div className={styles.authorCardActions}>
-                  <Link href='/about' className={util.primaryButton}>
-                    More about me <GoArrow />
-                  </Link>
-                  <button
-                    type='button'
-                    className={util.secondaryButton}
-                    onClick={openContact}
-                  >
-                    Get in touch
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {more.length ? (
-              <section className={styles.more} aria-labelledby='keep-reading'>
+          {more.length ? (
+            <footer className={styles.articleEnd}>
+              <section aria-labelledby='keep-reading'>
                 <div className={styles.moreHead}>
                   <h2 id='keep-reading'>Keep reading</h2>
                   <Link scroll={false} href='/blog' className={styles.moreAll}>
@@ -322,8 +291,8 @@ export default function Blogpost({ postData, more = [] }) {
                   ))}
                 </ul>
               </section>
-            ) : null}
-          </footer>
+            </footer>
+          ) : null}
         </div>
       </article>
     </>

@@ -23,7 +23,7 @@ export default function ContactContent() {
       <div className={styles.row}>
         <div className={styles.stack}>
           <p className={styles.mainText}>Email</p>
-          <p className={styles.subText}>Always happy to help </p>
+          <p className={styles.subText}>Straight to my inbox</p>
         </div>
 
         <div className={styles.buttonPair}>
@@ -90,22 +90,6 @@ export default function ContactContent() {
           <p className={styles.subText}>{"I'm most responsive on Linkedin"}</p>
         </div>
         <div className={styles.flexRow}>
-          <a
-            className={styles.textButton}
-            href='https://twitter.com/AdamDDurrant'
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            <Image
-              className={styles.icon}
-              priority
-              src={"/icons/twitter.svg"}
-              height={18}
-              width={18}
-              alt='twitter'
-            />
-            <span className={util.iconButtonText}>Twitter</span>
-          </a>
           <a
             className={styles.textButton}
             href='https://www.linkedin.com/in/adam-durrant/'

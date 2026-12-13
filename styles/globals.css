@@ -188,6 +188,13 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+/* While the Selectle bar shows above the phone tab bar (selectleBanner.js
+   sets the attribute), pages leave room for it at the bottom: the bar's
+   height plus the gap under it. */
+html[data-selectle] {
+  --selectle-bar: 3.875rem;
+}
+
 a {
   color: inherit;
   text-decoration: none;

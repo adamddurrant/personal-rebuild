@@ -5,9 +5,13 @@ import NavLink from "./navLink";
 import Contact from "./contact";
 import util from "../styles/util.module.css";
 import TabBar from "./tabBar";
-import TopBar from "./topBar";
+import SelectleBanner, { useSelectleBanner } from "./selectleBanner";
 
 export default function Menu() {
+  // Today's Selectle: a card in the sidebar on desktop, a bar above the tab
+  // bar on phones. One state, so closing either closes both.
+  const selectle = useSelectleBanner();
+
   return (
     <>
       <div className={styles.container}>
@@ -82,9 +86,12 @@ export default function Menu() {
             </div>
           </nav>
         </div>
-        <ThemeToggle className={styles.themeRow} />
+        <div className={styles.foot}>
+          {selectle.visible ? <SelectleBanner place='sidebar' {...selectle} /> : null}
+          <ThemeToggle className={styles.themeRow} />
+        </div>
       </div>
-      <TopBar />
+      {selectle.visible ? <SelectleBanner place='bar' {...selectle} /> : null}
       <TabBar />
     </>
   );

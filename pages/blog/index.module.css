@@ -1,7 +1,7 @@
 /* Article template (pages/blog/[slug].js).
    A centred reading column: header, a wide cover, the body with an
-   "On this page" rail on wide screens, then an author card and two more
-   posts. Body text sizes come from util.body; this file adds the rest. */
+   "On this page" rail on wide screens, then two more posts to read. Body
+   text sizes come from util.body; this file adds the rest. */
 
 .column {
   max-width: 72rem;
@@ -33,8 +33,8 @@
   }
   @media (max-width: 700px) {
     .progress {
-      /* Under the small title bar (topBar.js) */
-      top: calc(2.75rem + env(safe-area-inset-top, 0px));
+      /* At the top of the screen, below the notch in the home screen app. */
+      top: env(safe-area-inset-top, 0px);
       margin: 0 -1.25rem -3px;
     }
   }
@@ -476,49 +476,6 @@ h6.headingWithLink .copyButton {
   border-top: 1px solid var(--hairline);
 }
 
-.authorCard {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  border-radius: var(--radius-xl);
-  background: var(--gray2);
-  box-shadow: 0 0 0 0.5px var(--hairline-strong);
-}
-.authorCardAvatar {
-  flex-shrink: 0;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-.authorCardLabel {
-  font-size: var(--text-xs);
-  color: var(--gray10);
-}
-.authorCardName {
-  margin-top: 0.125rem;
-  font-size: var(--text-lg);
-  font-weight: 620;
-  letter-spacing: -0.02em;
-  color: var(--gray12);
-}
-.authorCardBio {
-  margin-top: 0.375rem;
-  font-size: var(--text-sm);
-  color: var(--gray11);
-  line-height: 1.5;
-}
-.authorCardActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.125rem;
-}
-
-.more {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-}
 .moreHead {
   display: flex;
   align-items: baseline;
@@ -567,17 +524,13 @@ h6.headingWithLink .copyButton {
     margin-inline: -0.5rem;
     border-radius: var(--radius-lg);
   }
-  .authorCard {
-    flex-direction: column;
-  }
   .moreGrid {
     grid-template-columns: 1fr;
   }
 }
 
 @supports (corner-shape: squircle) {
-  .cover,
-  .authorCard {
+  .cover {
     corner-shape: squircle;
     border-radius: calc(var(--radius-xl) * 1.6);
   }
