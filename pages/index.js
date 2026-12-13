@@ -8,6 +8,8 @@ import React, { useEffect } from "react";
 import util from "../styles/util.module.css";
 import { motion, AnimatePresence } from "framer-motion";
 import OnboardingCard from "../components/onboardingCard";
+import useDragScroll from "../components/useDragScroll";
+import { SELECTLE_URL } from "../components/selectleBanner";
 import HomeUpdatesTile from "../components/tiles/home-tiles/homeUpdatesTile";
 import ReadingListTile from "../components/tiles/home-tiles/readingListTile";
 import ToolsListTile from "../components/tiles/home-tiles/toolsListTile";
@@ -47,48 +49,50 @@ function greetingFor(hour) {
         : "I'm sleeping right now... Zzz";
 }
 
+// In the sidebar's order (About, Projects, Kind Words, Writing, Tools), then
+// how the site was made, then today's Selectle to finish on something to play.
 const tips = [
   {
-    id: "useShortCut",
-    text: "Navigate quickly through the site using keyboard shortcuts 1 → 0. Try pressing 2, 3 and 4.",
-    ctaText: null,
-    ctaLink: null,
-  },
-  {
     id: "firstTime",
-    text: "Get to know me: I love modern web dev, sushi and over-engineered personal sites — ",
-    ctaText: "See my about page\u00a0→",
+    text: "Get to know me: I love modern web dev, sushi and over-engineered personal sites.",
+    ctaText: "Read the about page",
     ctaLink: "/about",
   },
   {
-    id: "seeReviews",
-    text: "I am fortunate to have worked with some inspiring people and rockstar brands — ",
-    ctaText: "See what they have to say\u00a0→",
-    ctaLink: "/testimonials",
-  },
-  {
-    id: "referenceSJ",
-    text: "This site was forked and restructured from my favourite designer & developer SJ Zhang — ",
-    ctaText: "Learn how it's made\u00a0→",
-    ctaLink: "/about#site",
-  },
-  {
-    id: "openCal",
-    text: "I enjoy meeting people and love to help where I can. Feel free to book some time together — ",
-    ctaText: "My open calendar is here\u00a0→",
-    ctaLink: "https://cal.com/adam-durrant-z9wzhk/15min",
-  },
-  {
     id: "seeProject",
-    text: "Outside of work I'm always building something. Here's a small collection of side projects — ",
-    ctaText: "See projects\u00a0→",
+    text: "I work on projects out of work, here's a small collection.",
+    ctaText: "Play with side projects",
     ctaLink: "/projects",
   },
   {
+    id: "seeReviews",
+    text: "I am fortunate to have worked with some inspiring people and rockstar brands.",
+    ctaText: "Read what they have to say",
+    ctaLink: "/testimonials",
+  },
+  {
     id: "readStuff",
-    text: "I enjoy writing especially when I want to remember something — ",
-    ctaText: "Read my articles\u00a0→",
+    text: "I enjoy writing especially when I want to remember something.",
+    ctaText: "Read an article",
     ctaLink: "/blog",
+  },
+  {
+    id: "seeTools",
+    text: "I bookmark useful tools that help me day-to-day.",
+    ctaText: "See the tools list",
+    ctaLink: "/tools",
+  },
+  {
+    id: "referenceSJ",
+    text: "This site was forked from my favourite designer & developer SJ Zhang.",
+    ctaText: "Learn how it's made",
+    ctaLink: "/about#site",
+  },
+  {
+    id: "playSelectle",
+    text: "I made Selectle, a daily CSS selector puzzle. There's a new one every day.",
+    ctaText: "Play today's Selectle",
+    ctaLink: SELECTLE_URL,
   },
 ];
 
@@ -103,24 +107,20 @@ var h=document.currentScript.previousElementSibling;
 h.textContent=(${greetingFor})(new Date().getHours());
 var t=(${formatNow})();
 document.querySelectorAll("[data-now]").forEach(function(e){e.textContent=t});
-var touch=matchMedia("(hover: none)").matches;
-if(${JSON.stringify(tips.map((tip) => tip.id))}.every(function(id){return (touch&&id==="useShortCut")||localStorage.getItem(id)}))document.documentElement.dataset.tipsDone="";
+if(${JSON.stringify(tips.map((tip) => tip.id))}.every(function(id){return localStorage.getItem(id)}))document.documentElement.dataset.tipsDone="";
 }catch(e){}})()`;
 
 export default function Home({ data, readingList, toolsList, posts }) {
   // Every tip is in the server's HTML, so the row holds its space from the
   // first paint and fades in. The effect below then drops the ones the
-  // visitor has closed, and the keyboard tip on touch screens (which CSS
-  // already hides there).
+  // visitor has already ticked off.
   const [currentTips, setCurrentTips] = React.useState(tips);
   const [isVisible, setIsVisible] = React.useState(true);
+  // Lets a mouse drag the tips row sideways, as a finger can.
+  const tipsRow = useDragScroll();
 
   useEffect(() => {
     let newTips = tips;
-    // Keyboard shortcuts mean nothing on a touch screen.
-    if (window.matchMedia("(hover: none)").matches) {
-      newTips = newTips.filter((e) => e.id !== "useShortCut");
-    }
     tips.forEach((tip) => {
       if (localStorage.getItem(tip.id)) {
         newTips = newTips.filter((e) => e.id != tip.id);
@@ -143,16 +143,11 @@ export default function Home({ data, readingList, toolsList, posts }) {
     currentTips.length < 1 ? setIsVisible(false) : null;
   }, [currentTips]);
 
-  //when user click on the x on onboarding cards
-  //remove the card and write in local storage to not show again
-  function handleOnboardingDismiss(e) {
-    e.preventDefault();
-    let element = e.target.parentElement;
-    localStorage.setItem(element.id, true);
-    let newTips = currentTips;
-    newTips = newTips.filter((e) => e.id != element.id);
-    //remove from current array to trigger a change
-    setCurrentTips(newTips);
+  // A tip checked off on its card: drop it, and remember so it stays done.
+  // Filters the latest list, since two cards can be ticked in quick succession.
+  function handleOnboardingDismiss(id) {
+    localStorage.setItem(id, true);
+    setCurrentTips((prev) => prev.filter((tip) => tip.id !== id));
   }
 
   function resetOnboarding() {
@@ -219,7 +214,9 @@ export default function Home({ data, readingList, toolsList, posts }) {
       <main className={util.page} id='recentsPage'>
         <div className={styles.homeColumn}>
           <header className={styles.hero}>
-            <div className={styles.heroGlow} aria-hidden='true' />
+            <div className={styles.heroGlowFrame} aria-hidden='true'>
+              <div className={styles.heroGlow} />
+            </div>
             <PhoneStatus />
             <NowChip className={styles.heroNowChip} />
             {/* The greeting depends on the visitor's hour: the script right
@@ -258,7 +255,7 @@ export default function Home({ data, readingList, toolsList, posts }) {
           <AnimatePresence mode={"sync"}>
             {isVisible && (
               <motion.div
-                className={styles.introContainer}
+                className={styles.tips}
                 layout
                 initial={{
                   opacity: 0,
@@ -274,19 +271,30 @@ export default function Home({ data, readingList, toolsList, posts }) {
                   transition: { duration: 0.5, ease: "easeInOut" },
                 }}
               >
-                <AnimatePresence mode={"popLayout"}>
-                  {currentTips.map((tip) => (
-                    <OnboardingCard
-                      key={tip.id}
-                      handleDismiss={handleOnboardingDismiss}
-                      id={tip.id}
-                      text={tip.text}
-                      ctaText={tip.ctaText}
-                      ctaLink={tip.ctaLink}
-                      ref={React.createRef()}
-                    />
-                  ))}
-                </AnimatePresence>
+                {/* Says the cards are a checklist, and how far through it
+                    the visitor is. Hidden with the row until it fades in,
+                    by which time the count is right for this visitor. */}
+                <p className={styles.tipsHead}>
+                  Get started
+                  <span className={styles.tipsCount}>
+                    {tips.length - currentTips.length} of {tips.length} done
+                  </span>
+                </p>
+                <div className={styles.introContainer} ref={tipsRow}>
+                  <AnimatePresence mode={"popLayout"}>
+                    {currentTips.map((tip) => (
+                      <OnboardingCard
+                        key={tip.id}
+                        handleDismiss={handleOnboardingDismiss}
+                        id={tip.id}
+                        text={tip.text}
+                        ctaText={tip.ctaText}
+                        ctaLink={tip.ctaLink}
+                        ref={React.createRef()}
+                      />
+                    ))}
+                  </AnimatePresence>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>

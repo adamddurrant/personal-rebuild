@@ -7,7 +7,8 @@ import styles from "./selectleBanner.module.css";
 // bar just above the tab bar on phones. Closing it hides it until the next
 // puzzle comes out.
 
-const SELECTLE_URL = "https://selectle.vercel.app/";
+// Always serves the day's puzzle. The home page's Selectle tip links here too.
+export const SELECTLE_URL = "https://selectle.vercel.app/";
 
 // The puzzle number the visitor closed the banner on.
 const HIDDEN_KEY = "selectle-hidden";
