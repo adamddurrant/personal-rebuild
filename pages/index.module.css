@@ -201,7 +201,22 @@
   color: var(--gray12);
 }
 
+/* "Show tips again" only once every tip is closed: React's data-shown, or,
+   before the page's JavaScript runs, the mark the hero's inline script puts
+   on <html> (pages/index.js). */
+.showTips:not([data-shown]) {
+  display: none;
+}
+:global(html[data-tips-done]) .showTips {
+  display: inline-block;
+}
+
 /* ---------- Tips: a swipeable row of cards ---------- */
+
+/* A visitor who has closed every tip never sees the row drawn. */
+:global(html[data-tips-done]) .introContainer {
+  display: none;
+}
 
 .introContainer {
   display: flex;

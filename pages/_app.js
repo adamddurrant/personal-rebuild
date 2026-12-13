@@ -8,6 +8,18 @@ import { Toaster } from "react-hot-toast";
 import Router, { useRouter } from "next/router";
 import { useEffect, useState } from 'react';
 import { initMixpanel, trackPageView } from '../lib/mixpanelClient';
+import localFont from "next/font/local";
+
+// Aktiv Grotesk, through next/font: it's preloaded on every page and cached
+// for good, and until it arrives the text is set in a fallback (Arial)
+// resized to the same proportions, so nothing moves when it swaps in. The
+// family is handed to the stylesheets as --font-aktiv (tokens.css).
+const aktiv = localFont({
+  src: "../public/fonts/AktivGroteskVF_W_Wght.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+});
 
 
 // The status bar / browser chrome colour on phones, matching the page.
@@ -124,15 +136,13 @@ function MyApp({ Component, pageProps }) {
   return (
     <ThemeProvider attribute='class' value={{ dark: "dark-theme" }}>
       <>
+        <style jsx global>{`
+          :root {
+            --font-aktiv: ${aktiv.style.fontFamily};
+          }
+        `}</style>
         <Head>
           <link rel="canonical" href={canonicalUrl} />
-          <link
-            rel='preload'
-            href='/fonts/AktivGroteskVF_W_Wght.woff2'
-            as='font'
-            type='font/woff2'
-            crossOrigin='anonymous'
-          />
           <link
             href='/favicon-small.png'
             rel='shortcut icon'

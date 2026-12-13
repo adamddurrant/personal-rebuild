@@ -1,12 +1,5 @@
-/* Tokens (greys, accent, type, space, radius, motion) live in tokens.css. */
-
-@font-face {
-  font-family: "Aktiv Grotesk";
-  src: url("/fonts/AktivGroteskVF_W_Wght.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Tokens (greys, accent, type, space, radius, motion) live in tokens.css.
+   Aktiv Grotesk is loaded by next/font in _app.js. */
 
 /*
  * Surface colours. Each is written once: light-dark(light, dark).

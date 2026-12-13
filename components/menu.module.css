@@ -61,12 +61,10 @@
   color: var(--gray10);
 }
 
-/* The foot of the sidebar: today's Selectle (selectleBanner.js), if it's
-   showing, above the dark mode switch. */
+/* The foot of the sidebar: the dark mode switch, with today's Selectle
+   (selectleBanner.js) sitting just above it once the page has loaded. */
 .foot {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
+  position: relative;
 }
 
 /* Dark mode row at the foot of the sidebar, shaped like a nav row. */

@@ -49,7 +49,7 @@
   --on-accent: light-dark(oklch(99% 0.01 60), oklch(19% 0.02 50));
 
   /* ---------- Type ---------- */
-  --font-sans: "Aktiv Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-aktiv, "Aktiv Grotesk"), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   --text-xs: 0.8125rem; /* 13px: meta, labels */

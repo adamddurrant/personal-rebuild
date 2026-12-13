@@ -89,7 +89,13 @@
    "Selectle #2  ↗" over "Play today's CSS puzzle", beside the icon. The
    description runs under the arrow so it fits the sidebar's width. */
 
+/* Out of the flow, just above the dark mode switch (menu.module.css .foot),
+   so its arrival after the page loads doesn't move anything. */
 .sidebar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 0.625rem);
   transition: opacity var(--dur-slow) var(--ease-out),
     translate var(--dur-slow) var(--ease-out);
 }

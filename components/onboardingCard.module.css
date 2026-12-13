@@ -81,3 +81,12 @@
     min-height: 9rem;
   }
 }
+
+/* The keyboard shortcuts tip means nothing on a touch screen. The homepage
+   also drops it once its JavaScript runs; this keeps it out of the first
+   paint. */
+@media (hover: none) {
+  .intro[id="useShortCut"] {
+    display: none;
+  }
+}

@@ -15,11 +15,12 @@ import BlogTile from "../components/tiles/home-tiles/blogTile";
 import StructuredData from "../components/structuredData";
 import { openContact } from "../components/contact";
 import { LogoMark } from "../components/logo";
-import { useNowTime } from "../components/nowTime";
+import { formatNow, useNowTime } from "../components/nowTime";
 
 // "● 11:18am my time": a small live clock under the greeting.
 // Phones: the logo tile with my local time beside it. (Desktop has the logo
-// in the sidebar and the time chip below instead.)
+// in the sidebar and the time chip below instead.) heroScript, below, writes
+// the time in before the first paint (data-now).
 function PhoneStatus() {
   const time = useNowTime();
   return (
@@ -27,7 +28,9 @@ function PhoneStatus() {
       <LogoMark />
       <p className={styles.statusLine}>
         My local time{" "}
-        <time className={styles.statusTime}>{time || "\u00a0"}</time>
+        <time className={styles.statusTime} data-now suppressHydrationWarning>
+          {time || "\u00a0"}
+        </time>
       </p>
     </div>
   );
@@ -36,63 +39,94 @@ function PhoneStatus() {
 function NowChip() {
   const time = useNowTime();
   return (
-    <p className={styles.nowChip} aria-label={time ? `My local time is ${time}` : undefined}>
+    <p className={styles.nowChip}>
       <span className={styles.nowDot} aria-hidden='true' />
       <span>My local time</span>
-      <time className={styles.nowTime}>{time || "\u00a0"}</time>
+      <time className={styles.nowTime} data-now suppressHydrationWarning>
+        {time || "\u00a0"}
+      </time>
     </p>
   );
 }
 
+// The greeting for the visitor's hour. Self-contained: heroScript runs it too.
+function greetingFor(hour) {
+  return hour > 17
+    ? "Good evening"
+    : hour > 11
+      ? "Good afternoon"
+      : hour > 4
+        ? "Good morning"
+        : "I'm sleeping right now... Zzz";
+}
+
+const tips = [
+  {
+    id: "useShortCut",
+    text: "Navigate quickly through the site using keyboard shortcuts 1 → 0. Try pressing 2, 3 and 4.",
+    ctaText: null,
+    ctaLink: null,
+  },
+  {
+    id: "firstTime",
+    text: "Get to know me: I love modern web dev, sushi and over-engineered personal sites — ",
+    ctaText: "See my about page\u00a0→",
+    ctaLink: "/about",
+  },
+  {
+    id: "seeReviews",
+    text: "I am fortunate to have worked with some inspiring people and rockstar brands — ",
+    ctaText: "See what they have to say\u00a0→",
+    ctaLink: "/testimonials",
+  },
+  {
+    id: "referenceSJ",
+    text: "This site was forked and restructured from my favourite designer & developer SJ Zhang — ",
+    ctaText: "Learn how it's made\u00a0→",
+    ctaLink: "/about#site",
+  },
+  {
+    id: "openCal",
+    text: "I enjoy meeting people and love to help where I can. Feel free to book some time together — ",
+    ctaText: "My open calendar is here\u00a0→",
+    ctaLink: "https://cal.com/adam-durrant-z9wzhk/15min",
+  },
+  {
+    id: "seeProject",
+    text: "Outside of work I'm always building something. Here's a small collection of side projects — ",
+    ctaText: "See projects\u00a0→",
+    ctaLink: "/projects",
+  },
+  {
+    id: "readStuff",
+    text: "I enjoy writing especially when I want to remember something — ",
+    ctaText: "Read my articles\u00a0→",
+    ctaLink: "/blog",
+  },
+];
+
+// Runs right after the greeting <h1> as the HTML arrives, so the hero's first
+// paint is already complete. These used to wait for the page's JavaScript
+// (over three seconds on a slow phone), and the page jumped when they came.
+// It writes in the greeting and my local time, and marks <html> when the
+// visitor has closed every tip, so the tips row isn't drawn only to vanish.
+// React then starts from the same values, so hydrating changes nothing.
+const heroScript = `(function(){try{
+var h=document.currentScript.previousElementSibling;
+h.textContent=(${greetingFor})(new Date().getHours());
+var t=(${formatNow})();
+document.querySelectorAll("[data-now]").forEach(function(e){e.textContent=t});
+var touch=matchMedia("(hover: none)").matches;
+if(${JSON.stringify(tips.map((tip) => tip.id))}.every(function(id){return (touch&&id==="useShortCut")||localStorage.getItem(id)}))document.documentElement.dataset.tipsDone="";
+}catch(e){}})()`;
+
 export default function Home({ data, readingList, toolsList, posts }) {
-  const tips = [
-    {
-      id: "useShortCut",
-      text: "Navigate quickly through the site using keyboard shortcuts 1 → 0. Try pressing 2, 3 and 4.",
-      ctaText: null,
-      ctaLink: null,
-    },
-    {
-      id: "firstTime",
-      text: "Get to know me: I love modern web dev, sushi and over-engineered personal sites — ",
-      ctaText: "See my about page\u00a0→",
-      ctaLink: "/about",
-    },
-    {
-      id: "seeReviews",
-      text: "I am fortunate to have worked with some inspiring people and rockstar brands — ",
-      ctaText: "See what they have to say\u00a0→",
-      ctaLink: "/testimonials",
-    },
-    {
-      id: "referenceSJ",
-      text: "This site was forked and restructured from my favourite designer & developer SJ Zhang — ",
-      ctaText: "Learn how it's made\u00a0→",
-      ctaLink: "/about#site",
-    },
-    {
-      id: "openCal",
-      text: "I enjoy meeting people and love to help where I can. Feel free to book some time together — ",
-      ctaText: "My open calendar is here\u00a0→",
-      ctaLink: "https://cal.com/adam-durrant-z9wzhk/15min",
-    },
-    {
-      id: "seeProject",
-      text: "Outside of work I'm always building something. Here's a small collection of side projects — ",
-      ctaText: "See projects\u00a0→",
-      ctaLink: "/projects",
-    },
-    {
-      id: "readStuff",
-      text: "I enjoy writing especially when I want to remember something — ",
-      ctaText: "Read my articles\u00a0→",
-      ctaLink: "/blog",
-    },
-  ];
-  //create currentlist of what user need to see
-  const [currentTips, setCurrentTips] = React.useState([0]);
-  //on load, check masterlist with location storage,
-  const [isVisible, setIsVisible] = React.useState(false);
+  // Every tip is in the server's HTML, so the row holds its space from the
+  // first paint and fades in. The effect below then drops the ones the
+  // visitor has closed, and the keyboard tip on touch screens (which CSS
+  // already hides there).
+  const [currentTips, setCurrentTips] = React.useState(tips);
+  const [isVisible, setIsVisible] = React.useState(true);
 
   useEffect(() => {
     let newTips = tips;
@@ -111,7 +145,11 @@ export default function Home({ data, readingList, toolsList, posts }) {
     newTips.length < 1 ? setIsVisible(false) : setIsVisible(true);
   }, []);
 
-  const [userTime, setUserTime] = React.useState(null);
+  // The server can't know the visitor's hour, so it renders the greeting
+  // empty; in the browser it starts from what heroScript already wrote in.
+  const [greeting] = React.useState(() =>
+    typeof window === "undefined" ? null : greetingFor(new Date().getHours())
+  );
 
   //if all dismissed destroy the box with motion
   useEffect(() => {
@@ -135,6 +173,8 @@ export default function Home({ data, readingList, toolsList, posts }) {
     tips.forEach((tip) => {
       localStorage.removeItem(tip.id);
     });
+    // heroScript's "every tip closed" mark hides the row; it's out of date now.
+    delete document.documentElement.dataset.tipsDone;
     setIsVisible(true);
   }
 
@@ -149,21 +189,6 @@ export default function Home({ data, readingList, toolsList, posts }) {
     };
     thisPage.addEventListener("scroll", handleScroll);
     return () => thisPage.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const hour = new Date().getHours();
-    var greeting =
-      hour > 17
-        ? "Good evening"
-        : hour > 11
-          ? "Good afternoon"
-          : hour > 4
-            ? "Good morning"
-            : hour > 2
-              ? "I'm sleeping right now... Zzz"
-              : "I'm sleeping right now... Zzz";
-    setUserTime(greeting);
   }, []);
 
   const blogs = posts.allPosts;
@@ -210,8 +235,12 @@ export default function Home({ data, readingList, toolsList, posts }) {
             <div className={styles.heroGlow} aria-hidden='true' />
             <PhoneStatus />
             <NowChip />
-            {/* Space is held for the greeting, which is set in the browser. */}
-            <h1 className={styles.homeGreetingTitle}>{userTime || "\u00a0"}</h1>
+            {/* The greeting depends on the visitor's hour: the script right
+                after it writes it in before the first paint. */}
+            <h1 className={styles.homeGreetingTitle} suppressHydrationWarning>
+              {greeting || "\u00a0"}
+            </h1>
+            <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: heroScript }} />
             <p className={styles.lead}>
               I&apos;m Adam Durrant, a former{" "}
               <a className={util.textLink} href='https://www.brainlabsdigital.com/'>
@@ -226,11 +255,17 @@ export default function Home({ data, readingList, toolsList, posts }) {
               <button type='button' className={util.secondaryButton} onClick={openContact}>
                 Get in touch
               </button>
-              {!isVisible ? (
-                <button type='button' className={styles.textButton} onClick={resetOnboarding}>
-                  Show tips again
-                </button>
-              ) : null}
+              {/* Shown once every tip is closed: by heroScript's mark before
+                  the page's JavaScript runs, then by React. Always in the
+                  HTML, so the row doesn't change when the page hydrates. */}
+              <button
+                type='button'
+                className={styles.textButton + " " + styles.showTips}
+                data-shown={!isVisible || undefined}
+                onClick={resetOnboarding}
+              >
+                Show tips again
+              </button>
             </div>
           </header>
           <AnimatePresence mode={"sync"}>
