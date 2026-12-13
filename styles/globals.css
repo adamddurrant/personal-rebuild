@@ -204,7 +204,7 @@ a {
 /* ---------- Page transitions ----------
    _app.js wraps each route change in a View Transition. The content panel
    (view-transition-name: page) lifts out and the new one rises in; the
-   sidebar and the phone bars hold still. Browsers without the API, and
+   sidebar and the phone tab bar hold still. Browsers without the API, and
    people who prefer reduced motion, get an instant change. */
 ::view-transition-group(page) {
   animation-duration: var(--dur-slow);

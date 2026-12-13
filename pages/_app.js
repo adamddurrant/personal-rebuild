@@ -5,7 +5,7 @@ import { ThemeProvider, useTheme } from "next-themes";
 import Background from "../components/background";
 import Head from "next/head";
 import { Toaster } from "react-hot-toast";
-import { useRouter } from "next/router";
+import Router, { useRouter } from "next/router";
 import { useEffect, useState } from 'react';
 import { initMixpanel, trackPageView } from '../lib/mixpanelClient';
 
@@ -42,52 +42,53 @@ function useDaypart() {
   }, []);
 }
 
-// Pages router has no built-in page transitions, so wrap each route change in
-// a View Transition: snapshot the old page when the change starts, and let the
-// browser animate to the new one once it has rendered (CSS in globals.css).
-function usePageTransitions(router) {
+// Pages router has no built-in page transitions, so each navigation runs
+// inside a View Transition (CSS in globals.css). The route change must start
+// inside the transition's update callback, which the browser calls only once
+// it has snapshotted the old page. Starting the transition on routeChangeStart
+// was too late: a prefetched page renders before the browser's next frame, so
+// the "old" snapshot was already the new page and its title showed twice.
+// So <Link> and router.push/replace go through here. Back and forward don't:
+// they swap straight away, and phones keep their own swipe-back animation.
+function usePageTransitions() {
   useEffect(() => {
-    if (!document.startViewTransition) return;
+    const router = Router.router; // the instance behind useRouter() and <Link>
+    if (!document.startViewTransition || !router) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let finish = null;
 
-    // routeChangeComplete fires after React has committed the new page, so the
-    // browser can snapshot it straight away. (Don't wait for an animation frame
-    // here: frames are paused while a transition is capturing, so it would hang
-    // until the browser's timeout.)
-    const done = () => {
-      if (!finish) return;
-      const f = finish;
-      finish = null;
-      f();
-    };
-    const start = (url, { shallow } = {}) => {
-      if (shallow || reduce.matches) return;
-      const here = window.location.pathname + window.location.search;
-      if (url.split("#")[0] === here) return;
-      done();
-      const rendered = new Promise((resolve) => (finish = resolve));
-      const transition = document.startViewTransition(() => rendered);
-      // The screen holds still while the browser waits for the new page. If
-      // its data is slow to arrive (dev, or a slow network), give up on the
-      // animation so the page stays live, and just swap when it's ready.
-      const slow = setTimeout(() => transition.skipTransition(), 500);
-      transition.updateCallbackDone.catch(() => {}).finally(() => clearTimeout(slow));
-      // A skipped transition is harmless: the page still changes.
-      transition.ready.catch(() => {});
-      transition.finished.catch(() => {});
+    // Only a new page animates, not a filter or a #hash on the same one.
+    const newPage = (url, as) => {
+      const to = as ?? url;
+      const path = typeof to === "string" ? new URL(to, location.href).pathname : to?.pathname;
+      return !!path && path !== location.pathname;
     };
 
-    router.events.on("routeChangeStart", start);
-    router.events.on("routeChangeComplete", done);
-    router.events.on("routeChangeError", done);
-    return () => {
-      router.events.off("routeChangeStart", start);
-      router.events.off("routeChangeComplete", done);
-      router.events.off("routeChangeError", done);
-      done();
+    const wrap = (method) => {
+      const go = router[method];
+      router[method] = (...args) => {
+        const [url, as, options] = args;
+        if (reduce.matches || options?.shallow || !newPage(url, as)) return go.apply(router, args);
+        return new Promise((resolve, reject) => {
+          const transition = document.startViewTransition(() => {
+            const navigation = new Promise((done) => done(go.apply(router, args)));
+            navigation.then(resolve, reject);
+            return navigation;
+          });
+          // The screen holds still while the browser waits for the new page.
+          // If its data is slow to arrive (dev, or a slow network), give up on
+          // the animation so the page stays live, and just swap when it's ready.
+          const slow = setTimeout(() => transition.skipTransition(), 500);
+          transition.updateCallbackDone.catch(() => {}).finally(() => clearTimeout(slow));
+          // A skipped transition is harmless: the page still changes.
+          transition.ready.catch(() => {});
+          transition.finished.catch(() => {});
+        });
+      };
+      return () => (router[method] = go);
     };
-  }, [router.events]);
+    const unwrap = ["push", "replace"].map(wrap);
+    return () => unwrap.forEach((restore) => restore());
+  }, []);
 }
 
 function MyApp({ Component, pageProps }) {
@@ -102,7 +103,7 @@ function MyApp({ Component, pageProps }) {
     .replace(/\/+$/, "");
   const canonicalUrl = `https://adamdurrant.co.uk${path || "/"}`;
 
-  usePageTransitions(router);
+  usePageTransitions();
   useDaypart();
 
   useEffect(() => {

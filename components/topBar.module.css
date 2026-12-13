@@ -19,7 +19,10 @@
       border-bottom: 0.5px solid var(--glassBarBorder);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      view-transition-name: topbar;
+      /* No view-transition-name: as its own layer in page changes, the bar
+         showed as a glass strip over the next page's title even while hidden.
+         Every page opens at the top with the bar hidden, so it just fades out
+         with the old screen. */
 
       /* Hidden by default: on pages too short to scroll the timeline is
          inactive and the animation never applies. */
