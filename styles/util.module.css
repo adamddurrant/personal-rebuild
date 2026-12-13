@@ -38,42 +38,6 @@
   color: var(--gray12);
 }
 
-.body a[href] {
-  padding-right: 16px;
-  display: inline-flex;
-  padding-left: 4px;
-  margin-left: -3px;
-  margin-right: -2px;
-  border-radius: 4px;
-  align-items: stretch;
-}
-
-.body a[href]:after {
-  display: inline-block;
-  padding: 0px 0px 0px 0px;
-  content: "↗";
-  width: 14px;
-  height: 16px;
-  margin-right: -16px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  font-size: 15px;
-  margin-left: 2.5px;
-  font-weight: 300;
-}
-
-.body a[href] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
-  text-underline-offset: 0.22em;
-}
-.body a[href]:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-  transition: color var(--dur-fast) ease;
-}
-
 .body p:empty {
   height: 15px;
 }
@@ -352,58 +316,8 @@
   transition: color 0.25s ease;
 }
 
-.normalLink:hover {
-  color: var(--gray10);
-}
-
-.internalLink,
-.externalLink {
-  padding-right: 16px;
-  display: inline-flex;
-  padding-left: 4px;
-  margin-left: -3px;
-  margin-right: -2px;
-  border-radius: 4px;
-  align-items: stretch;
-}
-
-.externalLink:after {
-  display: inline-block;
-  padding: 0px 0px 0px 0px;
-  content: "↗";
-  width: 14px;
-  height: 16px;
-  margin-right: -16px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  font-size: 15px;
-  margin-left: 2.5px;
-  font-weight: 300;
-}
-
 .pointer {
   cursor: pointer;
-}
-
-.internalLink:after {
-  display: inline-block;
-  padding: 0px 0px 0px 0px;
-  content: "→";
-  width: 14px;
-  height: 16px;
-  margin-right: -16px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  font-size: 15px;
-  margin-left: 2.5px;
-  font-weight: 300;
-}
-
-.externalLink:hover,
-.internalLink:hover {
-  background-color: var(--gray4);
-  transition: all 0.2s ease;
-  color: var(--gray12);
 }
 
 .list {
@@ -475,34 +389,102 @@
   transition: color 0.25s ease;
 }
 
-.read a {
-  padding-right: 16px;
-  display: inline-flex;
-  padding-left: 4px;
-  margin-left: -3px;
-  margin-right: -2px;
-  border-radius: 4px;
-  align-items: stretch;
-}
-
-.read a:after {
-  display: inline-block;
-  padding: 0px 0px 0px 0px;
-  content: "↗";
-  width: 14px;
-  height: 16px;
-  margin-right: -16px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  font-size: 15px;
-  margin-left: 2.5px;
-  font-weight: 300;
-}
-
-.read a:hover {
-  background-color: var(--gray4);
-  transition: all 0.2s ease;
+/* ---------- Text links ----------
+   One look for every link in running text, taken from the Brainlabs link on
+   the home page: a soft tinted chip that warms to the accent colour on hover.
+   Links that leave the site get a small ↗ that nudges up and out on hover.
+   Put .textLink on a link directly; plain links inside .read, .body
+   (articles) and tile descriptions pick the look up automatically. */
+.textLink,
+.read a[href]:not([class]),
+.body a[href]:not([class]),
+.tileContent a[href]:not([class]) {
+  padding: 0.05em 0.35em 0.08em;
+  border-radius: 0.3em;
   color: var(--gray12);
+  background: color-mix(in oklch, var(--gray12) 7%, transparent);
+  text-decoration: none;
+  /* Long links that wrap keep their rounded chip on each line. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+:is(.textLink, .read a[href]:not([class]), .body a[href]:not([class]), .tileContent a[href]:not([class])):is([href^="http"], [target="_blank"])::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.7em;
+  line-height: 1;
+  color: var(--gray10);
+  transition: translate var(--dur-fast) var(--ease-out), color var(--dur-fast) ease;
+}
+:is(.textLink, .read a[href]:not([class]), .body a[href]:not([class]), .tileContent a[href]:not([class])):hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+:is(.textLink, .read a[href]:not([class]), .body a[href]:not([class]), .tileContent a[href]:not([class])):hover::after {
+  color: var(--accent);
+  translate: 1px -1px;
+}
+
+/* ---------- Go arrows ----------
+   The arrow on cards and rows that link somewhere (components/goArrow.js),
+   drawn to match text links: a small tinted chip with a quiet arrow at rest.
+   Point at the link and it warms to the accent colour while the arrow flies
+   out and a fresh one slides in behind it. ↗ (data-external) leaves the
+   site; → stays on it. The motion uses --dur-slow, which is 0 for people who
+   prefer reduced motion, so for them only the colour changes. */
+.goArrow {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --out-x: 100%;
+  --out-y: 0%;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.375rem;
+  vertical-align: middle;
+  overflow: hidden;
+  border-radius: 0.3125rem;
+  color: var(--gray10);
+  background: color-mix(in oklch, var(--gray12) 7%, transparent);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.goArrow[data-external] {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E");
+  --out-y: -100%;
+}
+.goArrow::before,
+.goArrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: var(--arrow) center / 0.75rem no-repeat;
+  mask: var(--arrow) center / 0.75rem no-repeat;
+  transition: translate var(--dur-slow) var(--ease-out);
+}
+/* The fresh arrow waits just outside the chip, opposite where the first one
+   leaves. */
+.goArrow::after {
+  translate: calc(var(--out-x) * -1) calc(var(--out-y) * -1);
+}
+a:hover .goArrow,
+a:focus-visible .goArrow,
+.goArrow[data-pressed] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+a:hover .goArrow::before,
+a:focus-visible .goArrow::before,
+.goArrow[data-pressed]::before {
+  translate: var(--out-x) var(--out-y);
+}
+a:hover .goArrow::after,
+a:focus-visible .goArrow::after,
+.goArrow[data-pressed]::after {
+  translate: 0 0;
 }
 
 .read ul {

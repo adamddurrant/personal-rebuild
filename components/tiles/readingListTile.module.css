@@ -49,15 +49,6 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.externalIcon {
-  margin-left: 0.3em;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity var(--dur) ease;
-}
-.container:hover .externalIcon {
-  opacity: 1;
-}
 
 /* Favourites: a small accent ribbon hanging from the icon's top edge. */
 .heart {

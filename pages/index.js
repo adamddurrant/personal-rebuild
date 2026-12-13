@@ -213,7 +213,7 @@ export default function Home({ data, readingList, toolsList, posts }) {
             <h1 className={styles.homeGreetingTitle}>{userTime || "\u00a0"}</h1>
             <p className={styles.lead}>
               I&apos;m Adam Durrant, a former{" "}
-              <a className={styles.leadLink} href='https://www.brainlabsdigital.com/'>
+              <a className={util.textLink} href='https://www.brainlabsdigital.com/'>
                 Brainlabs
               </a>{" "}
               SEO consultant turned full-stack developer.

@@ -60,21 +60,17 @@
   color: var(--gray12);
 }
 
-.externalIcon {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity var(--dur) ease;
-}
-.container:hover .externalIcon {
-  opacity: 1;
-}
-
 @supports (corner-shape: squircle) {
   .container {
     corner-shape: squircle;
     border-radius: 34px;
   }
+}
+
+/* The arrow sits in the card's top-right corner. */
+.container .corner {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  margin: 0;
 }

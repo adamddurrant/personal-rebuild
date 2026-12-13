@@ -55,22 +55,6 @@
   text-wrap: balance;
 }
 
-.externalIcon {
-  display: inline-block;
-  margin-left: 0.3em;
-  font-weight: 400;
-  color: var(--gray9);
-  opacity: 0;
-  translate: -3px 3px;
-  transition: opacity var(--dur) ease, translate var(--dur) var(--ease-spring),
-    color var(--dur) ease;
-}
-.homeTileLink:hover .externalIcon {
-  opacity: 1;
-  translate: 0 0;
-  color: var(--accent);
-}
-
 .tileContent {
   margin-top: 0.5rem;
   font-size: var(--text-sm);

@@ -36,15 +36,7 @@
 .titleLink:hover .inline {
   color: var(--accent);
 }
-.externalIcon {
-  margin-left: 0.3em;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity var(--dur) ease;
-}
-.titleLink:hover .externalIcon {
-  opacity: 1;
-}
+
 @media (max-width: 700px) {
   .container {
     grid-template-columns: 1fr;

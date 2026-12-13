@@ -1,4 +1,5 @@
 import styles from ".//readingListTile.module.css";
+import GoArrow from "../../goArrow";
 import Image from "next/image";
 
 // "Reading list" row on the home page: site icon, title, then topic and site.
@@ -28,9 +29,7 @@ export default function ReadingListTile({ title, url, tags }) {
             <span className={styles.site}>{site}</span>
           </span>
         </span>
-        <span className={styles.externalIcon} aria-hidden='true'>
-          ↗
-        </span>
+        <GoArrow external />
       </a>
     </li>
   );

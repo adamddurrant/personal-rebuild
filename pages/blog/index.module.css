@@ -151,9 +151,6 @@
   font-size: var(--text-xs);
   color: var(--gray10);
 }
-.bylineMeta a:hover {
-  color: var(--accent);
-}
 
 /* ---------- Cover ---------- */
 

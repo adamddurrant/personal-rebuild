@@ -171,7 +171,7 @@ export default function Blogpost({ postData, more = [] }) {
                     {formatDate(postData.publishDate)}
                   </time>
                   <span aria-hidden='true'> · </span>
-                  <a href='https://twitter.com/AdamDDurrant'>@adamddurrant</a>
+                  <a className={util.textLink} href='https://twitter.com/AdamDDurrant'>@adamddurrant</a>
                 </span>
               </div>
             </div>

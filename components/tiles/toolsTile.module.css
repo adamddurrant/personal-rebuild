@@ -34,15 +34,7 @@
 .inline {
   display: inline;
 }
-.externalIcon {
-  margin-left: 0.3em;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity var(--dur) ease;
-}
-.container:hover .externalIcon {
-  opacity: 1;
-}
+
 @supports (corner-shape: squircle) {
   .image {
     corner-shape: squircle;

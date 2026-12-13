@@ -1,4 +1,5 @@
 import styles from "./projectTile.module.css";
+import GoArrow from "../goArrow";
 import Image from "next/image";
 import util from "../../styles/util.module.css";
 import Link from "next/link";
@@ -79,7 +80,7 @@ export default function ProjectTile({
           <div className={styles.stack}>
             <div className={styles.row}>
               <h3 className={util.tileTitle}>{title}</h3>
-              <span className={styles.externalIcon}>↗</span>
+              <GoArrow external />
             </div>
 
             <p className={util.tileContent}>{content}</p>

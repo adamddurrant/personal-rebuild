@@ -61,15 +61,6 @@
 .titleLink:hover .inline {
   color: var(--accent);
 }
-.externalIcon {
-  margin-left: 0.3em;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity var(--dur) ease;
-}
-.titleLink:hover .externalIcon {
-  opacity: 1;
-}
 
 @supports (corner-shape: squircle) {
   .icon {

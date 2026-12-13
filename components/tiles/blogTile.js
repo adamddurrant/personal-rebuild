@@ -1,4 +1,5 @@
 import styles from "./blogTile.module.css";
+import GoArrow from "../goArrow";
 import util from "../../styles/util.module.css";
 import { Image } from "react-datocms"
 
@@ -22,7 +23,7 @@ export default function BlogTile({ image, staticImage, title, excerpt, url }) {
         <div className={styles.stack}>
           <div>
             <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-            <span className={styles.externalIcon}>↗</span>
+            <GoArrow external={preSlug.startsWith("http")} />
           </div>
           <p className={styles.content}>{excerpt}</p>
         </div>

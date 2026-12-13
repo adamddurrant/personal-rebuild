@@ -1,4 +1,5 @@
 import styles from ".//homeUpdateTile.module.css";
+import GoArrow from "../../goArrow";
 import Image from "next/image";
 
 export default function HomeUpdatesTile({
@@ -43,9 +44,7 @@ export default function HomeUpdatesTile({
         </div>
         <h3 className={styles.title}>
           {title}
-          <span className={styles.externalIcon} aria-hidden='true'>
-            {external ? "↗" : "→"}
-          </span>
+          <GoArrow external={external} />
         </h3>
         <p className={styles.tileContent}>
           {Array.isArray(content) ? content.map((e) => e.plain_text).join("") : null}

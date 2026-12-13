@@ -42,7 +42,7 @@ export default function About({ data }) {
           <h1 className={util.header}>About</h1>
           <div className={util.inset}>
             <p className={util.description + " " + util.read} style={{ marginBottom: "10px" }}>
-              I&apos;m Adam Durrant, a former <a className={util.normalLink} style={{ textDecoration: "none" }} href="https://www.brainlabsdigital.com/">Brainlabs</a> SEO consultant turned full-stack developer.
+              I&apos;m Adam Durrant, a former <a className={util.textLink} href="https://www.brainlabsdigital.com/">Brainlabs</a> SEO consultant turned full-stack developer.
 
               {
                 " Before moving into code, I spent almost a decade as a professional SEO specialist, working freelance, in-house and agency-side for startups, SMEs and enterprise businesses. "
@@ -55,7 +55,7 @@ export default function About({ data }) {
                 href='https://www.searchenginewatch.com/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className={util.normalLink}>
+                className={util.textLink}>
                 Search Engine Watch
               </a>
               {", "}
@@ -63,7 +63,7 @@ export default function About({ data }) {
                 href='https://trafficthinktank.com/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className={util.normalLink}>
+                className={util.textLink}>
                 Traffic Think Tank
               </a>
               {", "}
@@ -71,7 +71,7 @@ export default function About({ data }) {
                 href='https://www.seofomo.co/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className={util.normalLink}>
+                className={util.textLink}>
                 SEO FOMO
               </a>
               {" and "}
@@ -79,7 +79,7 @@ export default function About({ data }) {
                 href='https://www.oncrawl.com/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className={util.normalLink}>
+                className={util.textLink}>
                 Oncrawl
               </a>
               {
@@ -89,7 +89,7 @@ export default function About({ data }) {
                 href='/me/adam-durrant.jpg'
                 target='_blank'
                 rel='noopener noreferrer'
-                className={util.normalLink}>
+                className={util.textLink}>
                 {" "}
                 a picture of me looking busy
               </a>
@@ -185,7 +185,7 @@ export default function About({ data }) {
                   href='https://www.pugpig.com/'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.externalLink}>
+                  className={util.textLink}>
                   Pugpig
                 </a>, a native app publishing platform that powers some of the worlds largest media brands such as condé nast, Hearst, Reach and DMG media.
                 {
@@ -200,7 +200,7 @@ export default function About({ data }) {
                   href='https://www.linkedin.com/in/adam-durrant/'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.externalLink}>
+                  className={util.textLink}>
                   visit my Linkedin profile
                 </a>
               </p>
@@ -319,7 +319,7 @@ export default function About({ data }) {
                   href='https://nextjs.org/'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.normalLink}>
+                  className={util.textLink}>
                   Next.js
                 </a>{" "}
                 and deployed on{" "}
@@ -327,7 +327,7 @@ export default function About({ data }) {
                   href='https://vercel.com'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.externalLink}>
+                  className={util.textLink}>
                   Vercel
                 </a>
                 . Most of the content is managed in{" "}
@@ -335,7 +335,7 @@ export default function About({ data }) {
                   href='http://notion.com/'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.normalLink}>
+                  className={util.textLink}>
                   Notion
                 </a>{" "}
                 and statically pre-rendered through the{" "}
@@ -343,7 +343,7 @@ export default function About({ data }) {
                   href='https://developers.notion.com/'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.externalLink}>
+                  className={util.textLink}>
                   Notion API
                 </a>
                 . I ran into problems rendering images that are hosted on notion
@@ -352,7 +352,7 @@ export default function About({ data }) {
                   href='https://developers.notion.com/'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.externalLink}>
+                  className={util.textLink}>
                   regularly regenerate
                 </a>.
               </p>
@@ -361,13 +361,13 @@ export default function About({ data }) {
                   href='https://www.datocms.com/'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.externalLink}>
+                  className={util.textLink}>
                   DatoCMS
                 </a> which I cannot recommend enough for its ease of implementation. <a
                   href='https://www.radix-ui.com/'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.externalLink}>
+                  className={util.textLink}>
                   Radix UI
                 </a> is also used for front-end components like
                 modals and tooltips.{" "}
@@ -375,7 +375,7 @@ export default function About({ data }) {
                   href='https://github.com/pacocoursey/next-themes'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className={util.externalLink}>
+                  className={util.textLink}>
                   Next Themes
                 </a>{" "}
                 controls light/dark-mode and made implementation a lot easier.

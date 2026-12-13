@@ -1,4 +1,5 @@
 import styles from "./podcastTile.module.css";
+import GoArrow from "../goArrow";
 import Image from "next/image";
 import util from "../../styles/util.module.css";
 
@@ -47,7 +48,7 @@ export default function PodcastTile({
       <div className={styles.stack}>
         <div>
           <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-          <span className={styles.externalIcon}>↗</span>
+          <GoArrow external />
         </div>
         <p className={styles.content}>{content}</p>
       </div>

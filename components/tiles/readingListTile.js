@@ -1,4 +1,5 @@
 import styles from ".//readingListTile.module.css";
+import GoArrow from "../goArrow";
 import Image from "next/image";
 import util from "../../styles/util.module.css";
 import * as Tooltip from "@radix-ui/react-tooltip";
@@ -65,7 +66,7 @@ export default function ReadingListTile({ title, url, date, fav, tags }) {
         <div className={styles.stack}>
           <div>
             <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-            <span className={styles.externalIcon}>↗</span>
+            <GoArrow external />
           </div>
 
           <p className={styles.url + " " + util.hiddenOnMobile}>{displayUrl}</p>

@@ -1,4 +1,5 @@
 import styles from ".//testimonialTile.module.css";
+import GoArrow from "../goArrow";
 import util from "../../styles/util.module.css";
 import Image from "next/image";
 
@@ -30,7 +31,7 @@ export default function TestimonialTile({ profileUrl, title, content, url }) {
           />
         </div>
         <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-        <span className={styles.externalIcon}>↗</span>
+        <GoArrow external className={styles.corner} />
       </a>
     </>
   );

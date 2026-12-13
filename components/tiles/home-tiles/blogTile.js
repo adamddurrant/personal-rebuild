@@ -1,4 +1,5 @@
 import styles from ".//blogTile.module.css";
+import GoArrow from "../../goArrow";
 import { Image } from "react-datocms";
 
 // "Recent writing" card on the home page: picture first, then title and excerpt.
@@ -26,9 +27,7 @@ export default function BlogTile({ image, title, excerpt, url }) {
         <div className={styles.stack}>
           <h3 className={styles.title}>
             {title}
-            <span className={styles.externalIcon} aria-hidden='true'>
-              {external ? "↗" : "→"}
-            </span>
+            <GoArrow external={external} />
           </h3>
           <p className={styles.content}>{excerpt}</p>
         </div>

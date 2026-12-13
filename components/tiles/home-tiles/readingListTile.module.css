@@ -71,18 +71,6 @@
   text-overflow: ellipsis;
 }
 
-.externalIcon {
-  flex-shrink: 0;
-  color: var(--accent);
-  opacity: 0;
-  translate: -3px 3px;
-  transition: opacity var(--dur) ease, translate var(--dur) var(--ease-spring);
-}
-.container:hover .externalIcon {
-  opacity: 1;
-  translate: 0 0;
-}
-
 @supports (corner-shape: squircle) {
   .icon {
     corner-shape: squircle;

@@ -1,4 +1,5 @@
 import styles from ".//toolsListTile.module.css";
+import GoArrow from "../../goArrow";
 import Image from "next/image";
 
 // "Latest tools" card on the home page: app icon, name and one line about it.
@@ -17,9 +18,7 @@ export default function ToolsListTile({ imageUrl, title, content, url }) {
         <span className={styles.body}>
           <span className={styles.tileTitle}>
             {title}
-            <span className={styles.externalIcon} aria-hidden='true'>
-              ↗
-            </span>
+            <GoArrow external />
           </span>
           <span className={styles.content}>{content}</span>
         </span>

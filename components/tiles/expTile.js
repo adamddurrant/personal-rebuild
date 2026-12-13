@@ -1,4 +1,5 @@
 import styles from ".//expTile.module.css";
+import GoArrow from "../goArrow";
 import util from "../../styles/util.module.css";
 
 export default function ExpTile({ title, content, url, date }) {
@@ -16,7 +17,7 @@ export default function ExpTile({ title, content, url, date }) {
             className={styles.titleLink}
           >
             <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-            <span className={styles.externalIcon}>↗</span>
+            <GoArrow external />
           </a>
         ) : (
           <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>

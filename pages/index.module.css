@@ -177,31 +177,6 @@
 }
 
 /* "Brainlabs ↗" as a small inline chip */
-.leadLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2em;
-  padding: 0 0.35em 0.04em;
-  border-radius: 0.3em;
-  color: var(--gray12);
-  background: color-mix(in oklch, var(--gray12) 7%, transparent);
-  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
-}
-.leadLink::after {
-  content: "↗";
-  font-size: 0.7em;
-  color: var(--gray10);
-  transition: translate var(--dur-fast) var(--ease-out), color var(--dur-fast) ease;
-}
-.leadLink:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-.leadLink:hover::after {
-  color: var(--accent);
-  translate: 1px -1px;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;

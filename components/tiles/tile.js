@@ -1,4 +1,5 @@
 import styles from ".//tile.module.css";
+import GoArrow from "../goArrow";
 import util from "../../styles/util.module.css";
 import Link from "next/link";
 import Image from "next/image";
@@ -47,7 +48,7 @@ export default function Tile({
               className={styles.titleLink}
             >
               <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-              <span className={styles.externalIcon}>↗</span>
+              <GoArrow external />
             </a>
           ) : (
             <Link legacyBehavior href={url}>
@@ -55,7 +56,7 @@ export default function Tile({
                 <h3 className={util.tileTitle + " " + styles.inline}>
                   {title}
                 </h3>
-                <span className={styles.externalIcon}>→</span>
+                <GoArrow />
               </a>
             </Link>
           )}

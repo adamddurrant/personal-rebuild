@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import useShortcut from "./useShortcut";
+import GoArrow from "./goArrow";
 
 // A keyboard key, drawn as a small keycap. `pressed` sinks it and lights it up.
 export function Keycap({ children, pressed }) {
@@ -83,13 +84,7 @@ export default function NavLink({ svg, label, href, shortcut, external }) {
 
         <p className={styles.label}>{label}</p>
       </div>
-      <span
-        className={styles.externalIcon}
-        data-pressed={pressed || undefined}
-        aria-hidden='true'
-      >
-        ↗
-      </span>
+      <GoArrow external className={styles.go} data-pressed={pressed || undefined} />
     </a>
   ) : (
     <Link legacyBehavior href={href}>
