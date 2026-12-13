@@ -12,6 +12,36 @@ import ReadingListTile from "../components/tiles/home-tiles/readingListTile";
 import ToolsListTile from "../components/tiles/home-tiles/toolsListTile";
 import BlogTile from "../components/tiles/home-tiles/blogTile";
 import StructuredData from "../components/structuredData";
+import { openContact } from "../components/contact";
+import { LogoMark } from "../components/logo";
+import { useNowTime } from "../components/nowTime";
+
+// "● 11:18am my time": a small live clock under the greeting.
+// Phones: the logo tile with my local time beside it. (Desktop has the logo
+// in the sidebar and the time chip below instead.)
+function PhoneStatus() {
+  const time = useNowTime();
+  return (
+    <div className={styles.status}>
+      <LogoMark />
+      <p className={styles.statusLine}>
+        My local time{" "}
+        <time className={styles.statusTime}>{time || "\u00a0"}</time>
+      </p>
+    </div>
+  );
+}
+
+function NowChip() {
+  const time = useNowTime();
+  return (
+    <p className={styles.nowChip} aria-label={time ? `My local time is ${time}` : undefined}>
+      <span className={styles.nowDot} aria-hidden='true' />
+      <span>My local time</span>
+      <time className={styles.nowTime}>{time || "\u00a0"}</time>
+    </p>
+  );
+}
 
 export default function Home({ data, readingList, toolsList, posts }) {
   const tips = [
@@ -24,37 +54,37 @@ export default function Home({ data, readingList, toolsList, posts }) {
     {
       id: "firstTime",
       text: "Get to know me: I love modern web dev, sushi and over-engineered personal sites — ",
-      ctaText: "See my about page →",
+      ctaText: "See my about page\u00a0→",
       ctaLink: "/about",
     },
     {
       id: "seeReviews",
       text: "I am fortunate to have worked with some inspiring people and rockstar brands — ",
-      ctaText: "See what they have to say →",
+      ctaText: "See what they have to say\u00a0→",
       ctaLink: "/testimonials",
     },
     {
       id: "referenceSJ",
       text: "This site was forked and restructured from my favourite designer & developer SJ Zhang — ",
-      ctaText: "Learn how it's made →",
+      ctaText: "Learn how it's made\u00a0→",
       ctaLink: "/about#site",
     },
     {
       id: "openCal",
       text: "I enjoy meeting people and love to help where I can. Feel free to book some time together — ",
-      ctaText: "My open calendar is here →",
+      ctaText: "My open calendar is here\u00a0→",
       ctaLink: "https://cal.com/adam-durrant-z9wzhk/15min",
     },
     {
       id: "seeProject",
-      text: "My web development journey is still just getting started but I have a small collection of dev projects — ",
-      ctaText: "See projects →",
+      text: "Outside of work I'm always building something. Here's a small collection of side projects — ",
+      ctaText: "See projects\u00a0→",
       ctaLink: "/projects",
     },
     {
       id: "readStuff",
       text: "I enjoy writing especially when I want to remember something — ",
-      ctaText: "Read my articles →",
+      ctaText: "Read my articles\u00a0→",
       ctaLink: "/blog",
     },
   ];
@@ -65,6 +95,10 @@ export default function Home({ data, readingList, toolsList, posts }) {
 
   useEffect(() => {
     let newTips = tips;
+    // Keyboard shortcuts mean nothing on a touch screen.
+    if (window.matchMedia("(hover: none)").matches) {
+      newTips = newTips.filter((e) => e.id !== "useShortCut");
+    }
     tips.forEach((tip) => {
       if (localStorage.getItem(tip.id)) {
         newTips = newTips.filter((e) => e.id != tip.id);
@@ -133,15 +167,16 @@ export default function Home({ data, readingList, toolsList, posts }) {
 
   const blogs = posts.allPosts;
 
-  const description = "Adam Durrant - Growing ambitious brands online. Working with and learning from inspiring people along the way.";
+  const description = "Adam Durrant is a full-stack developer and former SEO consultant. Projects, writing, and the tools and ideas I keep coming back to.";
 
-  const pageTitle = "Adam Durrant | Web Developer & SEO Specialist";
+  const pageTitle = "Adam Durrant | Full-Stack Developer";
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Adam Durrant",
-    "description": "Adam Durrant (born 26 July 1992 in Birmingham, England), is an SEO consultant & front end web developer.",
+    "description": "Adam Durrant (born 26 July 1992 in Birmingham, England) is a full-stack developer and former SEO consultant.",
+    "jobTitle": "Full-Stack Developer",
     "height": "180 cm",
     "nationality": "British",
     "birthDate": "26 July 1992",
@@ -170,43 +205,50 @@ export default function Home({ data, readingList, toolsList, posts }) {
       </Head>
       <main className={util.page} id='recentsPage'>
         <div className={styles.homeColumn}>
-          {userTime && (
-            <h1 className={styles.homeGreetingTitle}>
-              {userTime}
-            </h1>
-          )}
-          <span className={styles.mobileTinyText + " " + util.read}>
-            I&apos;m Adam Durrant, a former <a className={util.normalLink} style={{ textDecoration: "none" }} href="https://www.brainlabsdigital.com/">Brainlabs</a> SEO consultant turned full-time web developer.
-          </span>
-          <span className={styles.tinyText + " " + util.read}>
-            I&apos;m Adam Durrant, a former <a className={util.normalLink} style={{ textDecoration: "none" }} href="https://www.brainlabsdigital.com/">Brainlabs</a> SEO consultant turned full-time web developer —{" "}
-            {isVisible ? `Learn more about me ↓` : null}
-            {!isVisible ? (
-              <span onClick={resetOnboarding} className={styles.reset}>
-                Need a refresher? Reset onboarding.
-              </span>
-            ) : null}
-          </span>
+          <header className={styles.hero}>
+            <div className={styles.heroGlow} aria-hidden='true' />
+            <PhoneStatus />
+            <NowChip />
+            {/* Space is held for the greeting, which is set in the browser. */}
+            <h1 className={styles.homeGreetingTitle}>{userTime || "\u00a0"}</h1>
+            <p className={styles.lead}>
+              I&apos;m Adam Durrant, a former{" "}
+              <a className={styles.leadLink} href='https://www.brainlabsdigital.com/'>
+                Brainlabs
+              </a>{" "}
+              SEO consultant turned full-stack developer.
+            </p>
+            <div className={styles.actions}>
+              <Link href='/about' className={util.primaryButton}>
+                More about me <span aria-hidden='true'>→</span>
+              </Link>
+              <button type='button' className={util.secondaryButton} onClick={openContact}>
+                Get in touch
+              </button>
+              {!isVisible ? (
+                <button type='button' className={styles.textButton} onClick={resetOnboarding}>
+                  Show tips again
+                </button>
+              ) : null}
+            </div>
+          </header>
           <AnimatePresence mode={"sync"}>
             {isVisible && (
               <motion.div
                 className={styles.introContainer}
                 layout
-                // transition={{ type: "spring" }}
                 initial={{
                   opacity: 0,
-                  height: 0,
                   transition: { duration: 0.2, ease: "easeOut" },
                 }}
                 animate={{
                   opacity: 1,
-                  height: 180,
                   transition: { delay: 0.25, duration: 0.4, ease: "easeInOut" },
                 }}
                 exit={{
                   opacity: 0,
                   height: 0,
-                  transition: { duration: 0.6, ease: "easeInOut" },
+                  transition: { duration: 0.5, ease: "easeInOut" },
                 }}
               >
                 <AnimatePresence mode={"popLayout"}>
@@ -228,7 +270,7 @@ export default function Home({ data, readingList, toolsList, posts }) {
           <div className={styles.homeSectionContainer}>
             <h2 className={styles.homeSectionTitle}>Personal updates</h2>
             <Link legacyBehavior href='/about#about-update'>
-              <a className={styles.homeLinkButton}>View All</a>
+              <a className={styles.homeLinkButton}>View all</a>
             </Link>
           </div>
           <ul className={styles.homeUpdatesGrid}>
@@ -246,10 +288,10 @@ export default function Home({ data, readingList, toolsList, posts }) {
           <div className={styles.homeSectionContainer}>
             <h2 className={styles.homeSectionTitle}>Recent writing</h2>
             <Link legacyBehavior href='/blog'>
-              <a className={styles.homeLinkButton}>View All</a>
+              <a className={styles.homeLinkButton}>View all</a>
             </Link>
-          </div>{" "}
-          <ul className={util.homePostsGrid}>
+          </div>
+          <ul className={styles.homeWritingGrid}>
             {blogs.map((blog, index) => {
               return (
                 <BlogTile
@@ -265,9 +307,9 @@ export default function Home({ data, readingList, toolsList, posts }) {
           <div className={styles.homeSectionContainer}>
             <h2 className={styles.homeSectionTitle}>Reading list</h2>
             <Link legacyBehavior href='/reading-list'>
-              <a className={styles.homeLinkButton}>View All</a>
+              <a className={styles.homeLinkButton}>View all</a>
             </Link>
-          </div>{" "}
+          </div>
           <ul className={styles.homeReadingGrid}>
             {readingList.map((link) => (
               <ReadingListTile
@@ -284,10 +326,10 @@ export default function Home({ data, readingList, toolsList, posts }) {
           <div className={styles.homeSectionContainer}>
             <h2 className={styles.homeSectionTitle}>Latest tools</h2>
             <Link legacyBehavior href='/tools'>
-              <a className={styles.homeLinkButton}>View All</a>
+              <a className={styles.homeLinkButton}>View all</a>
             </Link>
-          </div>{" "}
-          <ul className={styles.homeReadingGrid}>
+          </div>
+          <ul className={styles.homeToolsGrid}>
             {toolsList.map((tool) => (
               <ToolsListTile
                 key={tool.id}

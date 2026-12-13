@@ -15,8 +15,8 @@ export default function BlogTile({ image, staticImage, title, excerpt, url }) {
         target={target}
         className={styles.container}
       >
-        <div>
-          <Image data={staticImage ? staticImage : image.responsiveImage} style={{borderRadius: "6px"}} />
+        <div className={styles.media}>
+          <Image data={staticImage ? staticImage : image.responsiveImage} className={styles.image} />
         </div>
 
         <div className={styles.stack}>

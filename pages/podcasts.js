@@ -38,7 +38,7 @@ export default function Podcasts({ list }) {
         <meta name='twitter:description' content={description} />
       </Head>
       <main className={util.page} id='podcastPage'>
-        <div className={util.pageColumn}>
+        <div className={util.pageColumn + " " + util.wide}>
           <h1 className={util.header}>Podcasts</h1>
           <p className={util.description}>{description}</p>
           <ul className={util.grid}>

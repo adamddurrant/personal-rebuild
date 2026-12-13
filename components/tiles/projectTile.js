@@ -24,19 +24,25 @@ export default function ProjectTile({
       {internal ? (
         <Link legacyBehavior href={"/projects/" + url}>
           <a className={styles.container}>
-            <Image
-              priority
-              className={styles.image}
-              src={"/projects/" + image + ".jpg"}
-              width={400}
-              height={220}
-              layout='responsive'
-              alt={title}
-            />
+            <div className={styles.media}>
+              <Image
+                priority
+                className={styles.image}
+                src={"/projects/" + image + ".jpg"}
+                width={400}
+                height={220}
+                layout='responsive'
+                alt={title}
+              />
+            </div>
             <div className={styles.stack}>
               <h3 className={util.tileTitle}>{title}</h3>
               <p className={util.tileContent}>{content}</p>
-              <p className={styles.type}>{type}</p>
+              <p className={styles.type}>
+              {(type || "").split("·").map((t) => (
+                <span key={t}>{t.trim()}</span>
+              ))}
+            </p>
             </div>
           </a>
         </Link>
@@ -58,15 +64,17 @@ export default function ProjectTile({
           rel='noopener noreferrer'
           className={styles.container}
         >
-          <Image
-            className={styles.image}
-            priority
-            src={"/projects/" + image + ".jpg"}
-            width={400}
-            height={220}
-            layout='responsive'
-            alt={title}
-          />
+          <div className={styles.media}>
+            <Image
+              className={styles.image}
+              priority
+              src={"/projects/" + image + ".jpg"}
+              width={400}
+              height={220}
+              layout='responsive'
+              alt={title}
+            />
+          </div>
 
           <div className={styles.stack}>
             <div className={styles.row}>
@@ -75,7 +83,11 @@ export default function ProjectTile({
             </div>
 
             <p className={util.tileContent}>{content}</p>
-            <p className={styles.type}>{type}</p>
+            <p className={styles.type}>
+              {(type || "").split("·").map((t) => (
+                <span key={t}>{t.trim()}</span>
+              ))}
+            </p>
           </div>
         </a>
       )}

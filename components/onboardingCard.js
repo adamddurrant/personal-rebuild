@@ -38,21 +38,26 @@ const OnboardingCard = React.forwardRef(
         id={id}
         ref={ref}
       >
-        {text}{" "}
+        <p className={styles.text}>{text}</p>
         {ctaLink !== null && ctaLink.includes("http") ? (
-          <a href={ctaLink} target="_blank" rel="noopener noreferrer">
+          <a className={styles.cta} href={ctaLink} target="_blank" rel="noopener noreferrer">
             {ctaText}
           </a>
         ) : (
           ctaLink !== null && (
-            <Link legacyBehavior href={ctaLink}>
-              <a>{ctaText}</a>
+            <Link className={styles.cta} href={ctaLink}>
+              {ctaText}
             </Link>
           )
         )}
-        <span className={styles.closeIcon} onClick={handleDismiss}>
-          {"×"}
-        </span>
+        <button
+          type="button"
+          className={styles.closeIcon}
+          onClick={handleDismiss}
+          aria-label="Dismiss tip"
+        >
+          ×
+        </button>
       </motion.div>
     );
   }

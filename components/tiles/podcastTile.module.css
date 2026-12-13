@@ -1,60 +1,73 @@
+/* Podcast card: square cover art inset in the card, then title and blurb. */
 .container {
-  padding: 1rem;
-  width: 100%;
-  border-radius: 10px;
-  display: block;
-  width: auto;
-  flex-shrink: 0;
-  margin: 0rem;
-  /* background-color: var(--linkContainerBg); */
-  transition: background-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.5rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--gray2);
+  border: 1px solid var(--hairline);
+  transition: translate var(--dur) var(--ease-spring), scale var(--dur-fast) var(--ease-spring), box-shadow var(--dur) ease,
+    border-color var(--dur) ease, background-color var(--dur) ease;
 }
 .container:hover {
-  background-color: var(--linkContainerBgHover);
-  cursor: pointer;
+  translate: 0 -3px;
+  background: var(--bg);
+  border-color: var(--hairline-strong);
+  box-shadow: var(--shadow-2);
 }
-.inline {
-  display: inline;
+.container > div:first-child {
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 0.5rem);
+  line-height: 0;
+  box-shadow: 0 0 0 0.5px var(--hairline);
 }
-.container .externalIcon {
-  opacity: 0;
-  transition: opacity 0.2s ease, color 0.2s ease;
+.image {
+  width: 100% !important;
+  height: auto !important;
+  transition: scale 0.6s var(--ease-out);
 }
-
-.container:hover .externalIcon {
-  opacity: 1;
-}
-.externalIcon {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  font-size: 15px;
-  margin-left: 3px;
-  font-weight: 300;
+.container:hover .image {
+  scale: 1.04;
 }
 .stack {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 0px;
-  margin-top: 1rem;
+  padding: 1rem 0.75rem 0;
 }
-.image {
-  border-radius: 8px;
-  overflow: hidden;
+.inline {
+  display: inline;
+}
+.externalIcon {
+  margin-left: 0.3em;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur) ease;
+}
+.container:hover .externalIcon {
+  opacity: 1;
 }
 .content {
-  margin-top: 0.25rem;
-  font-size: var(--font-m);
-  font-weight: 390;
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: 1.45;
   color: var(--gray11);
-  overflow: hidden;
-  text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 2; /* number of lines to show */
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-@media (max-width: 700px) {
+@supports (corner-shape: squircle) {
   .container {
-    padding: 0.5rem;
+    corner-shape: squircle;
+    border-radius: 34px;
   }
+  .container > div:first-child {
+    corner-shape: squircle;
+    border-radius: 26px;
+  }
+}
+
+/* Press: a small dip under the finger or pointer. */
+.container:active {
+  scale: 0.98;
 }

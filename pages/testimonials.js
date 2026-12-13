@@ -24,7 +24,7 @@ export default function testimonials({ reviews }) {
         <meta name='twitter:description' content={description} />
       </Head>
       <main className={util.page} id='testimonialsPage'>
-        <div className={util.pageColumn}>
+        <div className={util.pageColumn + " " + util.wide}>
           <h1 className={util.header}>Kind Words</h1>
           <div className={util.inset}>
             <p className={util.description}>{description}</p>

@@ -1,42 +1,22 @@
-/* eslint-disable @next/next/no-img-element */
 import styles from "../components/menu.module.css";
 import { ThemeChanger } from "./theme";
-import Link from "next/link";
+import Logo from "./logo";
 import NavLink from "./navLink";
 import Contact from "./contact";
 import util from "../styles/util.module.css";
+import TabBar from "./tabBar";
+import TopBar from "./topBar";
 
 export default function Menu() {
   return (
     <>
       <div className={styles.container}>
         <div className={styles.upper}>
-          <Link href='/'>
-            <>
-              <div className={styles.mainLogo}>
-                <img
-                  className={
-                    util.hiddenOnMobile + " " + util.pointer + " logoInvert"
-                  }
-                  src='/icons/adam-durrant.png'
-                  alt='A Durrant'
-                ></img>
-                {/* <h2
-                  className={
-                    util.hiddenOnMobile +
-                    " " +
-                    util.pointer +
-                    " " +
-                    styles.homeLogoText
-                  }
-                >
-                  A Durrant.
-                </h2> */}
-              </div>
-            </>
-          </Link>
+          <div className={styles.mainLogo}>
+            <Logo />
+          </div>
 
-          <nav className={styles.nav}>
+          <nav className={styles.nav} aria-label='Main'>
             <NavLink svg='recents' href='/' label='Home' shortcut='1' />
             <NavLink svg='about' href='/about' label='About' shortcut='2' />
 
@@ -85,6 +65,8 @@ export default function Menu() {
         </div>
         <ThemeChanger />
       </div>
+      <TopBar />
+      <TabBar />
     </>
   );
 }

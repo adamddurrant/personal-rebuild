@@ -1,8 +1,5 @@
 import styles from ".//homeUpdateTile.module.css";
-import util from "../../../styles/util.module.css";
-import Link from "next/link";
 import Image from "next/image";
-import * as Tooltip from "@radix-ui/react-tooltip";
 
 export default function HomeUpdatesTile({
   internalUrl,
@@ -12,50 +9,48 @@ export default function HomeUpdatesTile({
   date,
   url,
 }) {
+  const external = url.includes("http");
+  const icon = internalUrl ? "/recents/" + internalUrl + ".png" : logoUrl;
+
   return (
-    <div className={styles.container}>
-      <a href={url} target={url.includes("http") ? "_blank" : undefined} rel={url.includes("http") ? "noopener noreferrer" : undefined} className={styles.homeTileLink}>
-        <div className={styles.stack}>
-          <div className={styles.iconContainer}>
-            {internalUrl ? (
-              <Image
-                className={styles.icon}
-                priority
-                unoptimized
-                src={"/recents/" + internalUrl + ".png"}
-                height={28}
-                width={28}
-                alt={title}
-              />
-            ) : logoUrl ? (
-              <Image
-                className={styles.icon}
-                priority
-                unoptimized
-                src={logoUrl}
-                height={28}
-                width={28}
-                alt={title}
-              />
-            ) : null}
-          </div>
-          <div style={{ display: "block" }}>
-            <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-            <span className={styles.externalIcon}>{url.includes("http") ? "↗" : "→"}</span>
-          </div>
-          <span className={styles.tileContent}>
-            {Array.isArray(content) ? content.map((e, i) => (
-              <span key={i} className={styles.plainText}>{e.plain_text}</span>
-            )) : null}
-          </span>
-          <p className={styles.date}>
-            {new Date(date).toLocaleDateString("en-US", {
+    <li className={styles.container}>
+      <a
+        href={url}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        className={styles.homeTileLink}
+      >
+        <div className={styles.top}>
+          {icon ? (
+            <Image
+              className={styles.icon}
+              priority
+              unoptimized
+              src={icon}
+              height={44}
+              width={44}
+              alt=''
+            />
+          ) : (
+            <span />
+          )}
+          <time className={styles.date} dateTime={date}>
+            {new Date(date).toLocaleDateString("en-GB", {
               year: "numeric",
               month: "short",
             })}
-          </p>
+          </time>
         </div>
+        <h3 className={styles.title}>
+          {title}
+          <span className={styles.externalIcon} aria-hidden='true'>
+            {external ? "↗" : "→"}
+          </span>
+        </h3>
+        <p className={styles.tileContent}>
+          {Array.isArray(content) ? content.map((e) => e.plain_text).join("") : null}
+        </p>
       </a>
-    </div>
+    </li>
   );
 }

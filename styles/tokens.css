@@ -1,0 +1,187 @@
+/*
+ * Design tokens: colour, type, space, shape and motion.
+ * Phase 1 of the redesign (docs/redesign-plan.md).
+ *
+ * Colours are written once with light-dark(): the first value is for light
+ * mode, the second for dark. The theme switch only changes color-scheme.
+ */
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark-theme {
+  color-scheme: dark;
+}
+
+:root {
+  /* ---------- Neutrals ----------
+     Warm greys in OKLCH. They keep Radix's names (--gray1 … --gray12) so every
+     existing component picks them up. 1–8 are surfaces and lines, 9–10 quiet
+     text (both pass WCAG AA on the page), 11 secondary text, 12 main text. */
+  --gray1: light-dark(oklch(99.2% 0.002 85), oklch(15.5% 0.003 85));
+  --gray2: light-dark(oklch(98% 0.003 85), oklch(17.8% 0.003 85));
+  --gray3: light-dark(oklch(96.4% 0.003 85), oklch(20.6% 0.004 85));
+  --gray4: light-dark(oklch(94.8% 0.004 85), oklch(23.2% 0.004 85));
+  --gray5: light-dark(oklch(93.2% 0.004 85), oklch(25.8% 0.004 85));
+  --gray6: light-dark(oklch(91.4% 0.005 85), oklch(28.6% 0.005 85));
+  --gray7: light-dark(oklch(89% 0.005 85), oklch(32.6% 0.005 85));
+  --gray8: light-dark(oklch(83.5% 0.006 85), oklch(40% 0.006 85));
+  --gray9: light-dark(oklch(60% 0.007 85), oklch(60% 0.007 85));
+  --gray10: light-dark(oklch(52% 0.007 85), oklch(68% 0.006 85));
+  --gray11: light-dark(oklch(44.5% 0.008 85), oklch(77% 0.005 85));
+  --gray12: light-dark(oklch(21% 0.006 85), oklch(95% 0.003 85));
+
+  /* ---------- Accent ----------
+     A warm orange that drifts with the time-of-day glow (--accent-hue,
+     below): orange in the morning, amber in the afternoon, terracotta in the
+     evening and at night. Used sparingly: links, focus, the active tab.
+     Every hue in the range passes WCAG AA as text on the page background. */
+  --accent: light-dark(
+    oklch(56% 0.155 var(--accent-hue)),
+    oklch(74% 0.15 calc(var(--accent-hue) + 9))
+  );
+  --accent-strong: light-dark(
+    oklch(49% 0.145 calc(var(--accent-hue) - 2)),
+    oklch(82% 0.12 calc(var(--accent-hue) + 16))
+  );
+  --accent-soft: color-mix(in oklch, var(--accent) 14%, transparent);
+  --on-accent: light-dark(oklch(99% 0.01 60), oklch(19% 0.02 50));
+
+  /* ---------- Type ---------- */
+  --font-sans: "Aktiv Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem; /* 13px: meta, labels */
+  --text-sm: 0.90625rem; /* 14.5px: secondary text, nav */
+  --text-base: 1rem; /* 16px: reading text */
+  --text-lg: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem); /* 18–22px: lead text */
+  --text-xl: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem); /* 22–30px: section titles */
+  --text-2xl: clamp(2.25rem, 1.55rem + 2.6vw, 3.75rem); /* 36–60px: page titles */
+  --text-display: clamp(3.5rem, 0.9rem + 8.2vw, 8.5rem); /* 56–136px: the greeting */
+
+  --leading-display: 1;
+  --leading-title: 1.06;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-display: -0.045em;
+  --tracking-title: -0.032em;
+  --tracking-heading: -0.016em;
+  --tracking-text: -0.003em;
+  --tracking-caps: 0.06em;
+
+  /* The site's original size names, now on the new scale. */
+  --font-l: var(--text-base);
+  --font-m: var(--text-sm);
+  --font-s: var(--text-xs);
+
+  /* ---------- Space (4px steps) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* ---------- Shape ----------
+     Inner radius = outer radius − the gap between them, so corners nest. */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---------- Elevation ---------- */
+  --hairline: color-mix(in oklch, var(--gray12) 9%, transparent);
+  --hairline-strong: color-mix(in oklch, var(--gray12) 15%, transparent);
+  --shadow-1: 0 1px 2px light-dark(oklch(0% 0 0 / 0.05), oklch(0% 0 0 / 0.4));
+  --shadow-2: 0 1px 2px light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.4)),
+    0 8px 24px -12px light-dark(oklch(0% 0 0 / 0.12), oklch(0% 0 0 / 0.6));
+  --shadow-3: 0 2px 4px light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.45)),
+    0 24px 48px -20px light-dark(oklch(0% 0 0 / 0.18), oklch(0% 0 0 / 0.7));
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A soft spring, for presses and sheets. */
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%,
+    1.103 26.2%, 1.093 28.4%, 1.023 36.4%, 1.001 40.5%, 0.992 45.7%, 1.001 58.1%, 1
+  );
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
+}
+
+@media (max-width: 700px) {
+  :root {
+    /* Phones read at arm's length: a touch bigger. */
+    --text-xs: 0.84375rem; /* 13.5px */
+    --text-sm: 0.9375rem; /* 15px */
+    --text-base: 1.0625rem; /* 17px */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}
+
+/* ---------- Time of day ----------
+   _document.js sets data-daypart on <html> from the visitor's clock before
+   the first paint, and _app.js keeps it current. Two hues
+   follow it, all from the orange family so they sit with the accent:
+   peach in the morning, honey in the afternoon, coral in the evening and
+   ember at night. The accent follows along in a narrower band
+   (--accent-hue), so it always reads as orange. All three are registered so
+   changes glide instead of jumping. Used by the logo, the background wash
+   and the home hero glow. */
+@property --glow-a {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 75;
+}
+@property --glow-b {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 45;
+}
+@property --accent-hue {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 46;
+}
+:root {
+  transition: --glow-a 1.6s ease, --glow-b 1.6s ease, --accent-hue 1.6s ease;
+}
+:root[data-daypart="morning"] {
+  --glow-a: 65;
+  --glow-b: 35;
+  --accent-hue: 46;
+}
+:root[data-daypart="afternoon"] {
+  --glow-a: 82;
+  --glow-b: 55;
+  --accent-hue: 62;
+}
+:root[data-daypart="evening"] {
+  --glow-a: 42;
+  --glow-b: 18;
+  --accent-hue: 32;
+}
+:root[data-daypart="night"] {
+  --glow-a: 30;
+  --glow-b: 8;
+  --accent-hue: 28;
+}

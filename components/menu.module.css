@@ -8,7 +8,7 @@
   flex-shrink: 0;
   position: fixed;
   top: 0px;
-  height: calc(100vh - 1rem);
+  height: calc(100dvh - 1rem);
   margin: 0.5rem;
 }
 
@@ -31,41 +31,29 @@
   z-index: -1;
 }
 
-.homeLogoText {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.1;
-  font-size: 15.2px;
-  font-weight: 450;
-  color: var(--menuLabel);
-  letter-spacing: 0.2px;
-}
-
+/* The logo sits a little apart from the nav, left edge in line with its icons. */
 .mainLogo {
   display: flex;
-  align-items: center;
-  width: 100%;
-  justify-content: flex-start;
-  padding-left: 10px;
+  padding: 1.125rem 0 1.25rem 0.5rem;
 }
 
-.mainLogo img {
-  max-width: 100%;
-  transition: all 0.4s ease-in-out;
-}
-
-.mainLogo img:hover {
-  transform: rotate(-3deg);
-}
-
+/* Section label: "• Resources". The dot is the accent's one quiet outing here. */
 .divider {
-  padding: 0.8rem 0rem 0.5rem 0.875rem;
-  margin-top: 0.7rem;
-  border-top: 0.5px solid var(--menuDivider);
-  font-size: 11.6px;
-  font-weight: 480;
-  color: var(--gray11);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0 0.375rem 0.875rem;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--gray10);
+}
+.divider::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.85;
 }
 .upper {
   overflow-y: visible;
@@ -74,71 +62,9 @@
   margin: -6px;
   padding: 6px;
 }
+/* Phones use the tab bar (tabBar.js) instead of the sidebar. */
 @media (max-width: 700px) {
   .container {
-    /*
-     * Even 12px of breathing room on every side of the 48px icon row. env() is
-     * 0 today (the viewport meta has no viewport-fit=cover) but keeps the gap
-     * correct if that is ever turned on, when the padding would sit above the
-     * home indicator instead of against the screen edge.
-     */
-    padding-top: 0.75rem;
-    padding-right: 0.75rem;
-    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-    padding-left: 0.75rem;
-    width: 100%;
-    justify-content: flex-start;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-shrink: 0;
-    transition: all 0.15s ease-in;
-    overflow-x: scroll;
-    overflow-y: hidden;
-    position: fixed;
-    height: calc(72px + env(safe-area-inset-bottom, 0px));
-    top: auto;
-    bottom: 0px;
-    border-top: 0.5px solid var(--glassBarBorder);
-    border-radius: 1.25rem 1.25rem 0 0;
-    margin: 0px;
-    z-index: 9;
-
-    background: var(--appbg);
-  }
-  /*
-   * The frosted bar is a fixed layer rather than the container's own
-   * background, for two reasons: fixed positioning keeps it from scrolling
-   * away with the bar's horizontally scrolling content, and it keeps the
-   * container from becoming a backdrop root - which would leave the glass on
-   * the nav pills inside with nothing to sample. Height tracks .container.
-   */
-  .container::before {
-    position: fixed;
-    inset: auto 0 0 0;
-    height: calc(72px + env(safe-area-inset-bottom, 0px));
-    border-radius: 1.25rem 1.25rem 0 0;
-    background: var(--glassBarBg);
-    -webkit-backdrop-filter: var(--glassBlur);
-    backdrop-filter: var(--glassBlur);
-  }
-  @supports (backdrop-filter: blur(1px)) or
-    (-webkit-backdrop-filter: blur(1px)) {
-    .container {
-      background: transparent;
-    }
-  }
-  .container::-webkit-scrollbar {
     display: none;
-  }
-  .divider {
-    display: none;
-  }
-  .upper {
-    flex-shrink: 0;
-  }
-  .nav {
-    display: flex;
-    flex-direction: row;
   }
 }

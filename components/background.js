@@ -51,19 +51,41 @@ export default function Background() {
       );
     };
 
-    const startAnimation = function () {
+    const paint = function () {
       for (let x = 0; x <= 30; x++) {
         for (let y = 0; y <= 30; y++) {
           color(x, y, R(x, y, time), G(x, y, time), B(x, y, time));
         }
       }
+    };
+
+    // One loop at a time: the effect re-runs on every theme change, so the
+    // cleanup must stop the previous loop. It also rests while the tab is in
+    // the background, and holds still for people who prefer reduced motion.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    const startAnimation = function () {
+      paint();
       // Drives how fast the wash drifts. The menu is blur-only glass, so this
       // is also the speed of the colour moving under it.
       time = time + 0.003;
-      window.requestAnimationFrame(startAnimation);
+      frame = window.requestAnimationFrame(startAnimation);
+    };
+    const onVisibility = function () {
+      cancelAnimationFrame(frame);
+      if (!document.hidden) startAnimation();
     };
 
+    if (still) {
+      paint();
+      return;
+    }
     startAnimation();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, [resolvedTheme]);
   return (
     <>

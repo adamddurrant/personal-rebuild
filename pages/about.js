@@ -23,7 +23,7 @@ export default function About({ data }) {
     return () => thisPage.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const description = "I’m an ex-SEO specialist on a mission to become a proficient web developer. I recently switched up my career to full-time coding and so far, i'm loving it. Here I share my personal updates, info about this website and my career adventures.";
+  const description = "I’m a full-stack developer and former SEO specialist. Here I share personal updates, how this website is built and my career so far.";
   const pageTitle = "Adam Durrant | About Me";
 
   return (
@@ -42,10 +42,10 @@ export default function About({ data }) {
           <h1 className={util.header}>About</h1>
           <div className={util.inset}>
             <p className={util.description + " " + util.read} style={{ marginBottom: "10px" }}>
-              I&apos;m Adam Durrant, a former <a className={util.normalLink} style={{ textDecoration: "none" }} href="https://www.brainlabsdigital.com/">Brainlabs</a> SEO consultant turned full-time web developer.
+              I&apos;m Adam Durrant, a former <a className={util.normalLink} style={{ textDecoration: "none" }} href="https://www.brainlabsdigital.com/">Brainlabs</a> SEO consultant turned full-stack developer.
 
               {
-                " I have almost a decade of experience as a professional SEO specialist. I've worked freelance, in-house and agency-side for startups, SMEs and enterprise business. "
+                " Before moving into code, I spent almost a decade as a professional SEO specialist, working freelance, in-house and agency-side for startups, SMEs and enterprise businesses. "
               }
 
             </p>

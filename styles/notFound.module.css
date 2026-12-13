@@ -1,0 +1,72 @@
+/* 404: a big soft number, a short message and two ways out. */
+.wrap {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.glow {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: -1;
+  width: min(36rem, 90vw);
+  aspect-ratio: 1;
+  translate: -50% -60%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklch, var(--accent) 22%, transparent),
+    transparent
+  );
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.code {
+  font-size: clamp(6rem, 22vw, 11rem);
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  background: linear-gradient(
+    180deg,
+    var(--gray12) 20%,
+    color-mix(in oklch, var(--gray12) 15%, transparent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 26rem;
+  color: var(--gray11);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}
+
+/* Phones: the page grows with its content, so give the block its own height
+   to centre in, leaving room for the tab bar. */
+@media (max-width: 700px) {
+  .wrap {
+    min-height: calc(100dvh - 9rem);
+  }
+}

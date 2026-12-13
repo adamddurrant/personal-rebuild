@@ -1,32 +1,38 @@
 import styles from ".//blogTile.module.css";
-import { Image } from "react-datocms"
-import util from "../../../styles/util.module.css";
+import { Image } from "react-datocms";
 
+// "Recent writing" card on the home page: picture first, then title and excerpt.
 export default function BlogTile({ image, title, excerpt, url }) {
-  //Checks if link is external to open in a new tab
-  const target = url.includes("www.") ? "_blank" : null;
-  const slugConcat = "blog/" + url;
-  const preSlug = url.includes("www.") ? url : slugConcat;
+  // Some posts live on other sites; those open in a new tab.
+  const external = url.includes("www.");
+  const href = external ? url : "blog/" + url;
+
   return (
-    <>
+    <li className={styles.item}>
       <a
-        href={preSlug}
-        rel='noopener noreferrer'
-        target={target}
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
         className={styles.container}
       >
-        <div>
-          <Image className={styles.image} data={image.responsiveImage} />
+        <div className={styles.media}>
+          <Image
+            data={image.responsiveImage}
+            layout='fill'
+            objectFit='cover'
+            className={styles.image}
+          />
         </div>
-
         <div className={styles.stack}>
-          <div>
-            <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-            <span className={styles.externalIcon}>↗</span>
-          </div>
+          <h3 className={styles.title}>
+            {title}
+            <span className={styles.externalIcon} aria-hidden='true'>
+              {external ? "↗" : "→"}
+            </span>
+          </h3>
           <p className={styles.content}>{excerpt}</p>
         </div>
       </a>
-    </>
+    </li>
   );
 }

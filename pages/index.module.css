@@ -1,242 +1,393 @@
+/* ==========================================================================
+   Home page
+   ========================================================================== */
+
 .homeColumn {
-  padding: 0rem 1rem 3rem;
+  padding: 0 1rem 5rem;
   max-width: 1280px;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  counter-reset: section;
 }
 @media (max-width: 700px) {
   .homeColumn {
-    padding: 0rem 0.5rem;
+    padding: 0 0 2rem;
   }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3.5rem);
+}
+
+/* A soft colour glow behind the greeting that follows the visitor's time of
+   day (the --glow-a/--glow-b hues live in tokens.css). Two blurred blobs
+   drift slowly. */
+
+.heroGlow {
+  position: absolute;
+  z-index: -1;
+  top: -14rem;
+  right: -10rem;
+  width: min(62rem, 90%);
+  aspect-ratio: 1.3;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 38% 42%, oklch(84% 0.11 var(--glow-a) / 0.9), transparent),
+    radial-gradient(closest-side at 66% 58%, oklch(82% 0.12 var(--glow-b) / 0.75), transparent);
+  filter: blur(48px) saturate(1.1);
+  opacity: 0.55;
+  animation: glow-drift 22s ease-in-out infinite alternate;
+}
+:global(.dark-theme) .heroGlow {
+  background:
+    radial-gradient(closest-side at 38% 42%, oklch(46% 0.13 var(--glow-a) / 0.9), transparent),
+    radial-gradient(closest-side at 66% 58%, oklch(42% 0.14 var(--glow-b) / 0.8), transparent);
+  opacity: 0.6;
+}
+@keyframes glow-drift {
+  from {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  to {
+    transform: translate(-6%, 5%) rotate(14deg) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroGlow {
+    animation: none;
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 2.75rem;
+  }
+  .heroGlow {
+    top: -5rem;
+    right: -45%;
+    width: 130%;
+  }
+}
+
+/* "● My time 11:18am" */
+/* ---------- Phone status: logo tile + my time ----------
+   Phones only. Desktop has the logo in the sidebar and the time chip. */
+.status {
+  display: none;
+}
+@media (max-width: 700px) {
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .hero .nowChip {
+    display: none;
+  }
+}
+.statusLine {
+  font-size: var(--text-sm);
+  color: var(--gray10);
+}
+.statusTime {
+  font-weight: 600;
+  color: var(--gray12);
+  font-variant-numeric: tabular-nums;
+}
+
+.nowChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--gray11);
+  background: color-mix(in oklch, var(--bg) 70%, transparent);
+  border: 0.5px solid var(--hairline-strong);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  width: fit-content;
+}
+.nowDot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: oklch(68% 0.17 150);
+}
+.nowDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nowDot::after {
+    animation: none;
+  }
+}
+.nowTime {
+  color: var(--gray12);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5em;
 }
 
 .homeGreetingTitle {
-  margin-top: 1.5rem;
-  margin-bottom: 1rem;
-  font-size: clamp(56px, calc((100vw - 350px) * 0.1), 135px);
-  margin-left: clamp(-12px, calc((100vw - 350px) * -0.009), 0px);
-  font-weight: 390;
+  margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+  margin-left: -0.04em;
+  font-size: var(--text-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 0.95;
   color: var(--gray12);
-  transition: color 0.25s ease;
-  line-height: 1.1;
-  flex-shrink: 0;
+  text-wrap: balance;
 }
 
-@media (max-width: 700px) {
-  .homeGreetingTitle {
-    margin-top: 3rem;
-    margin-bottom: 1rem;
-    font-size: 42px;
-    font-weight: 420;
-  }
-}
-.tinyText {
-  font-size: 13px;
-  color: var(--gray12);
-  font-weight: 380;
-  letter-spacing: 0.15px;
-  opacity: 0.9;
-  padding-bottom: 5rem;
-}
-
-.tinyText:not(:has( + .introContainer)) {
-  padding-bottom: 40px;
-}
-
-@media (min-width: 901px) {
-  .mobileTinyText {
-    display: none;
-  }
-}
-
-@media (max-width: 1080px) {
-  .tinyText {
-    padding-bottom: 4rem;
-  }
-}
-@media (max-width: 900px) {
-  .tinyText {
-    padding-bottom: 1rem;
-    display: none;
-  }
-}
-
-.mobileTinyText {
-  font-size: 13px;
+.lead {
+  max-width: 30ch;
+  font-size: clamp(1.375rem, 1rem + 1.25vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  font-weight: 440;
   color: var(--gray11);
-  font-weight: 380;
-  letter-spacing: 0.15px;
-  opacity: 0.9;
-  padding-bottom: 1rem;
+  text-wrap: balance;
 }
 
-.reset {
-  user-select: none;
+/* "Brainlabs ↗" as a small inline chip */
+.leadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0 0.35em 0.04em;
+  border-radius: 0.3em;
+  color: var(--gray12);
+  background: color-mix(in oklch, var(--gray12) 7%, transparent);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.leadLink::after {
+  content: "↗";
+  font-size: 0.7em;
+  color: var(--gray10);
+  transition: translate var(--dur-fast) var(--ease-out), color var(--dur-fast) ease;
+}
+.leadLink:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.leadLink:hover::after {
+  color: var(--accent);
+  translate: 1px -1px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.textButton {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0 0.5rem;
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  color: var(--gray10);
   cursor: pointer;
-  transition: color 0.1s ease;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 0.25em;
+}
+.textButton:hover {
+  color: var(--gray12);
 }
 
-.reset:hover {
-  color: var(--gray11);
-}
+/* ---------- Tips: a swipeable row of cards ---------- */
 
 .introContainer {
-  height: auto!important;
-  margin-bottom: 20px !important;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  margin-top: 0px;
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  margin: 0 -1rem;
+  padding: 0.5rem 1rem 1rem;
+  scroll-padding-inline: 1rem;
+  /* Fade the far edge so it's clear the row scrolls. */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+}
+@media (max-width: 700px) {
+  .introContainer {
+    margin: 0 -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
-@media (max-width: 1380px) {
-  .introContainer {
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-  }
+/* ---------- Section headings: "01  Personal updates        View all →" ---------- */
+
+.homeSectionContainer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  margin-bottom: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
 }
-@media (max-width: 1080px) {
-  .introContainer {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-  }
+.homeSectionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-title);
+  color: var(--gray12);
 }
-@media (max-width: 900px) {
-  .introContainer {
+.homeSectionTitle::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero);
+  font-size: var(--text-xs);
+  font-weight: 560;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  translate: 0 -0.5em;
+}
+.homeLinkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--gray12);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.homeLinkButton::after {
+  content: "→";
+  transition: translate var(--dur) var(--ease-spring);
+}
+.homeLinkButton:hover {
+  background: var(--gray3);
+  border-color: var(--gray7);
+}
+.homeLinkButton:hover::after {
+  translate: 3px 0;
+}
+
+/* ---------- Grids ----------
+   Each grid shows one tidy set per screen size; extra items are hidden
+   rather than wrapping into a ragged row. */
+
+.homeUpdatesGrid,
+.homeWritingGrid,
+.homeReadingGrid,
+.homeToolsGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+.homeToolsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.homeReadingGrid {
+  gap: 0.25rem 0.875rem;
+}
+
+@media (max-width: 1280px) {
+  .homeUpdatesGrid,
+  .homeWritingGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .homeUpdatesGrid > :nth-child(n + 4),
+  .homeWritingGrid > :nth-child(n + 4) {
+    display: none;
+  }
+  .homeReadingGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .homeReadingGrid > :nth-child(n + 7) {
     display: none;
   }
 }
-
-.homeUpdatesGrid {
-  display: grid;
-  grid-template: repeat(1, 1fr) / repeat(4, 1fr);
-  column-gap: 0.75rem;
-  row-gap: 0.75rem;
-  padding-left: 0rem;
-  justify-items: stretch;
-  align-items: stretch;
-  overflow: hidden;
-  grid-auto-rows: 0;
-}
-@media (max-width: 1280px) {
-  .homeUpdatesGrid {
-    grid-template: repeat(1, 1fr) / repeat(3, 1fr);
-  }
-}
 @media (max-width: 960px) {
-  .homeUpdatesGrid {
-    grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  .homeUpdatesGrid,
+  .homeWritingGrid,
+  .homeReadingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-@media (max-width: 700px) {
-  .homeUpdatesGrid {
-    display: flex;
-    flex-direction: column;
+  .homeUpdatesGrid > :nth-child(n + 4),
+  .homeWritingGrid > :nth-child(n + 4) {
+    display: revert;
   }
-}
-.homeStoreGrid {
-  display: grid;
-  grid-template: repeat(1, 1fr) / repeat(4, 1fr);
-  column-gap: 0.75rem;
-  row-gap: 0.75rem;
-  padding-left: 0rem;
-  justify-items: stretch;
-  align-items: stretch;
-  overflow: hidden;
-  grid-auto-rows: 0;
-  margin-top: 0px;
-}
-@media (max-width: 1280px) {
-  .homeStoreGrid {
-    grid-template: repeat(1, 1fr) / repeat(3, 1fr);
-  }
-}
-@media (max-width: 960px) {
-  .homeStoreGrid {
-    grid-template: repeat(2, 1fr) / repeat(2, 1fr);
-  }
-}
-.homeReadingGrid {
-  display: grid;
-  grid-template: repeat(2, 1fr) / repeat(4, 1fr);
-  column-gap: 0.75rem;
-  row-gap: 0.75rem;
-  padding-left: 0rem;
-  justify-items: stretch;
-  align-items: stretch;
-  grid-auto-rows: 0;
-  overflow: hidden;
 }
 
-@media (max-width: 1280px) {
-  .homeReadingGrid {
-    grid-template: repeat(2, 1fr) / repeat(3, 1fr);
-  }
-}
-@media (max-width: 960px) {
-  .homeReadingGrid {
-    grid-template: repeat(3, 1fr) / repeat(2, 1fr);
-  }
-}
+/* Phones: updates and writing become rows you swipe through, with the next
+   card peeking in. Reading list is a plain list; tools stay in two columns. */
 @media (max-width: 700px) {
-  .homeReadingGrid {
+  .homeUpdatesGrid,
+  .homeWritingGrid {
     display: flex;
-    flex-direction: column;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin: 0 -1.25rem;
+    padding: 0.25rem 1.25rem 1rem;
+    scroll-padding-inline: 1.25rem;
   }
-}
-.homeGoodsGrid {
-  display: grid;
-  grid-template: repeat(1, 1fr) / repeat(5, 1fr);
-  column-gap: 0.5rem;
-  row-gap: 0.5rem;
-  padding-left: 0rem;
-  justify-items: stretch;
-  overflow: hidden;
-  grid-auto-rows: 0;
-  align-items: start;
-}
-@media (max-width: 1280px) {
-  .homeGoodsGrid {
-    grid-template: repeat(1, 1fr) / repeat(4, 1fr);
+  .homeUpdatesGrid > *,
+  .homeWritingGrid > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
   }
-}
-@media (max-width: 960px) {
-  .homeGoodsGrid {
-    grid-template: repeat(1, 1fr) / repeat(3, 1fr);
+  .homeReadingGrid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
-}
-@media (max-width: 700px) {
-  .homeGoodsGrid {
-    grid-template: repeat(3, 1fr) / repeat(2, 1fr);
+  .homeReadingGrid > :nth-child(n + 7) {
+    display: revert;
   }
-}
-.homeSectionContainer {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 3rem;
-}
-.homeSectionTitle {
-  font-size: 1.25rem;
-  line-height: 170%;
-  font-weight: 550;
-  color: var(--gray12);
-  /* margin-bottom: 0.75rem; */
-  transition: color 0.25s ease;
-}
-.homeLinkButton {
-  font-size: var(--font-s);
-  color: var(--gray11);
-  transition: background-color 0.075s ease-in, color 0.075s ease-in;
-  border-radius: 5px;
-  margin-right: -5px;
-  padding: 5.5px 9px;
-}
-.homeLinkButton:hover {
-  font-size: var(--font-s);
-  color: var(--gray11);
-  background: var(--linkContainerBgHover);
+  .homeToolsGrid {
+    grid-template-columns: 1fr;
+  }
+  .homeSectionContainer {
+    margin-top: 3rem;
+  }
 }

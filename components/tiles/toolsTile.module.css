@@ -1,67 +1,51 @@
+/* Tools page row: app icon, name and a line about it. */
 .container {
-  /* width: 100%; */
   display: flex;
-  flex-direction: row;
-  justify-content: center;
   align-items: center;
-  /* padding: 1.5rem 0rem 1.5rem 0rem; */
-  position: relative;
-  margin: 0rem -1rem;
-  padding: 0rem 1rem;
-  transition: background-color 0.15s ease;
-  border-radius: 6px;
+  gap: 1rem;
+  padding: 0.875rem 1rem 0.875rem 0.75rem;
+  margin: 0 -0.75rem;
+  border-radius: var(--radius-lg);
+  transition: background-color var(--dur-fast) ease;
 }
 .container:hover {
-  background-color: var(--linkContainerBgHover);
-  cursor: pointer;
+  background: var(--gray2);
 }
-.inline {
-  display: inline;
+.image {
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  overflow: hidden;
+  border-radius: 13px;
+  background: var(--bg);
+  box-shadow: 0 0 0 0.5px var(--hairline-strong), var(--shadow-1);
+  line-height: 0;
 }
-.container .externalIcon {
-  opacity: 0;
-  transition: opacity 0.2s ease, color 0.2s ease;
-}
-
-.container:hover .externalIcon {
-  opacity: 1;
-}
-.externalIcon {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  font-size: 15px;
-  margin-left: 3px;
-  font-weight: 300;
+.image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
 }
 .stack {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 0px;
-  margin-left: 2rem;
-  padding: 1.5rem 0rem 1.5rem 0rem;
-  /* height: 6rem; */
-  width: 100%;
-  border-bottom: 1px solid var(--linkContainerBorder);
-  transition: border 0.2s ease;
+  min-width: 0;
 }
-.image {
-  border-radius: 8px;
-  overflow: hidden;
-  width: 50px;
-  height: 50px;
-  flex-shrink: 0;
-  background-color: rgb(255 255 255);
+.inline {
+  display: inline;
 }
-
-.image > span > img {
-  padding: 15% !important;
+.externalIcon {
+  margin-left: 0.3em;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur) ease;
 }
-
-@media (max-width: 700px) {
-  .container {
-    margin: 0rem -0.5rem;
-    padding: 0rem 0.5rem;
+.container:hover .externalIcon {
+  opacity: 1;
+}
+@supports (corner-shape: squircle) {
+  .image {
+    corner-shape: squircle;
+    border-radius: 22px;
   }
 }

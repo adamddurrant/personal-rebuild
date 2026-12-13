@@ -1,0 +1,175 @@
+/* Logo: a dark app-icon tile holding the bolt, then the name in the site font.
+   The tile stays dark in both themes, like the app icon on a home screen. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  margin-left: -0.25rem;
+  border-radius: var(--radius-md);
+  color: var(--gray12);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- The tile ---------- */
+
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.mark {
+  --tile: oklch(19% 0.008 85);
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--tile);
+  /* A coloured shadow that picks up the time-of-day hue. */
+  box-shadow: inset 0 0 0 0.5px oklch(100% 0 0 / 0.14),
+    0 1px 2px oklch(0% 0 0 / 0.18),
+    0 8px 16px -8px oklch(55% 0.16 var(--glow-a) / 0.7);
+  transition: rotate var(--dur-slow) var(--ease-spring),
+    scale var(--dur) var(--ease-spring), box-shadow var(--dur-slow) ease;
+}
+
+/* Time-of-day light turning slowly inside the tile. */
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: conic-gradient(
+    from var(--spin),
+    oklch(70% 0.17 var(--glow-a)),
+    transparent 30%,
+    oklch(66% 0.18 var(--glow-b)) 55%,
+    transparent 80%,
+    oklch(70% 0.17 var(--glow-a))
+  );
+  filter: blur(9px);
+  opacity: 0.5;
+  animation: spin 16s linear infinite;
+}
+
+/* A sheen that sweeps across on hover. */
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    oklch(100% 0 0 / 0.32) 50%,
+    transparent 70%
+  );
+  translate: -110% 0;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    --spin: 360deg;
+  }
+}
+
+/* ---------- The bolt ---------- */
+
+.bolt {
+  width: 0.9375rem;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px oklch(0% 0 0 / 0.35));
+  transition: filter var(--dur-slow) ease;
+}
+.bolt path {
+  fill: oklch(98.5% 0.004 85);
+  stroke: oklch(98.5% 0.004 85);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* First load: the outline strikes in, then fills. */
+@media (prefers-reduced-motion: no-preference) {
+  .bolt path {
+    stroke-dasharray: 1;
+    animation: bolt-draw 700ms var(--ease-in-out) 150ms both,
+      bolt-fill 400ms ease 700ms both;
+  }
+}
+@keyframes bolt-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bolt-fill {
+  from {
+    fill-opacity: 0;
+  }
+}
+
+/* ---------- Interaction ---------- */
+
+@media (hover: hover) {
+  .logo:hover .mark {
+    rotate: -8deg;
+    scale: 1.06;
+    box-shadow: inset 0 0 0 0.5px oklch(100% 0 0 / 0.2),
+      0 1px 2px oklch(0% 0 0 / 0.18),
+      0 10px 22px -8px oklch(60% 0.18 var(--glow-a) / 0.9);
+  }
+  .logo:hover .mark::after {
+    translate: 110% 0;
+    transition: translate 650ms var(--ease-out);
+  }
+  .logo:hover .bolt {
+    filter: drop-shadow(0 0 5px oklch(88% 0.14 var(--glow-a)));
+  }
+}
+.logo:active .mark {
+  scale: 0.92;
+}
+
+/* ---------- The words ---------- */
+
+.word {
+  display: grid;
+  gap: 0.0625rem;
+  line-height: 1.15;
+}
+.name {
+  white-space: nowrap;
+  font-size: var(--text-base);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.role {
+  font-size: var(--text-xs);
+  font-weight: 450;
+  color: var(--gray10);
+  letter-spacing: -0.005em;
+}
+
+@supports (corner-shape: squircle) {
+  .mark {
+    corner-shape: squircle;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark::before {
+    animation: none;
+  }
+}

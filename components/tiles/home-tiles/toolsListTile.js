@@ -1,42 +1,29 @@
 import styles from ".//toolsListTile.module.css";
 import Image from "next/image";
-import util from "../../../styles/util.module.css";
-import * as Tooltip from "@radix-ui/react-tooltip";
 
-export default function ToolsListTile({
-  imageUrl,
-  title,
-  content,
-  url,
-}) {
-
+// "Latest tools" card on the home page: app icon, name and one line about it.
+export default function ToolsListTile({ imageUrl, title, content, url }) {
   return (
-    <a
-      href={url}
-      target='_blank'
-      rel='noopener noreferrer'
-      className={styles.container}
-    >
-      <div className={styles.icon}>
+    <li className={styles.item}>
+      <a href={url} target='_blank' rel='noopener noreferrer' className={styles.container}>
         <Image
+          className={styles.icon}
           unoptimized
           src={imageUrl}
-          height={50}
-          width={50}
-          layout='fixed'
-          alt={title}
-          style={{ maxWidth: "100%", maxHeight: "100%" }}
-        ></Image>
-      </div>
-      <div className={styles.right}>
-        <div className={styles.stack}>
-          <div className={styles.tileTitle}>  
-            <h3 className={util.tileTitle + " " + styles.inline}>{title}</h3>
-            <span className={styles.externalIcon}>↗</span>
-          </div>
-          <p className={util.tileContent}>{content}</p>
-        </div>
-      </div>
-    </a >
+          height={56}
+          width={56}
+          alt=''
+        />
+        <span className={styles.body}>
+          <span className={styles.tileTitle}>
+            {title}
+            <span className={styles.externalIcon} aria-hidden='true'>
+              ↗
+            </span>
+          </span>
+          <span className={styles.content}>{content}</span>
+        </span>
+      </a>
+    </li>
   );
 }

@@ -1,27 +1,41 @@
+/* The content panel beside the sidebar. On phones it becomes the whole page. */
 .page {
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: 0.5rem;
-  height: calc(100vh - 1rem);
+  height: calc(100dvh - 1rem);
   position: relative;
-  border-radius: 8px;
+  border-radius: var(--radius-xl);
   padding: 2rem 2rem;
   order: 1;
   flex-grow: 1;
   margin-left: 15.5rem;
   background-color: var(--bg);
   overflow: auto;
-  box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.035);
+  overscroll-behavior: contain;
+  box-shadow: 0 0 0 0.5px var(--hairline), var(--shadow-2);
+  /* Slides in and out as its own layer when pages change (_app.js). */
+  view-transition-name: page;
 }
 
+/* Smoother, app-icon corners where supported. A squircle looks tighter than a
+   circle at the same radius, so it gets a bigger one. */
+@supports (corner-shape: squircle) {
+  @media (min-width: 701px) {
+    .page {
+      corner-shape: squircle;
+      border-radius: calc(var(--radius-xl) * 1.6);
+    }
+  }
+}
+
+/* Article body: a comfortable measure and a size that's easy to read. */
 .body p {
-  margin-bottom: 15px;
-  font-size: var(--font-l);
-  line-height: 1.75;
+  margin-bottom: 1.25em;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  line-height: 1.7;
   color: var(--gray12);
-  margin-bottom: 15px;
-  transition: color 0.25s ease;
 }
 
 .body a[href] {
@@ -48,10 +62,16 @@
   font-weight: 300;
 }
 
+.body a[href] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  text-underline-offset: 0.22em;
+}
 .body a[href]:hover {
-  background-color: var(--gray4);
-  transition: all 0.2s ease;
-  color: var(--gray12);
+  color: var(--accent);
+  text-decoration-color: currentColor;
+  transition: color var(--dur-fast) ease;
 }
 
 .body p:empty {
@@ -61,7 +81,7 @@
 .body img {
   overflow: hidden;
   max-width: 100%;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
 }
 
 .reactMarkDownbody ul {
@@ -74,8 +94,8 @@
 .body li {
   display: list-item;
   text-align: -webkit-match-parent;
-  font-size: var(--font-l);
-  line-height: 1.75;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  line-height: 1.7;
   color: var(--gray12);
   margin-bottom: 0.5rem;
   transition: color 0.25s ease;
@@ -86,8 +106,18 @@
 .body h3,
 .body h4,
 .body h5 {
-  margin-top: 20px;
-  margin-bottom: 15px;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-snug);
+  scroll-margin-top: 4rem;
+}
+.body h2 {
+  font-size: var(--text-xl);
+}
+.body h3 {
+  font-size: var(--text-lg);
 }
 
 .viewTruncated {
@@ -119,7 +149,8 @@
 .date {
   width: 80px;
   font-size: var(--font-m);
-  color: #7e7e7e !important;
+  color: var(--gray10) !important;
+  font-variant-numeric: tabular-nums;
   margin: 0px 30px 0px 0px !important;
   margin-right: 1rem;
 }
@@ -127,7 +158,7 @@
 .smlHeading {
   width: 80px;
   font-size: var(--font-m);
-  color: #7e7e7e !important;
+  color: var(--gray10) !important;
   margin: 0px 30px 0px 0px !important;
   margin-right: 1rem;
 }
@@ -183,9 +214,33 @@
 }
 
 .pageColumn {
-  padding: 2rem 0rem;
+  padding: 2rem 0rem 4rem;
   max-width: 40rem;
   width: 100%;
+}
+
+/* Wider column for pages of pictures and cards (Projects, Writing,
+   Podcasts, Kind Words). Reading pages keep the narrow column. */
+.wide {
+  max-width: 68rem;
+}
+
+/* Projects: two columns of media cards, the newest one full width. */
+.projectGrid {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.projectGrid > :first-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 900px) {
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .projectColumn {
@@ -245,7 +300,7 @@
 .textDivider {
   padding: 1.25rem 0rem 0rem 0.25rem;
   /* margin-top: 0.5rem; */
-  font-size: 12.4px;
+  font-size: var(--text-xs);
   font-weight: 450;
   color: var(--gray11);
 }
@@ -261,17 +316,20 @@
 }
 
 .header {
-  font-size: 2.275rem;
-  font-weight: 560;
-  margin-bottom: 1.5rem;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+  margin-bottom: 1.25rem;
   color: var(--gray12);
   transition: color 0.25s ease;
 }
 
 .blogHeader {
-  font-size: 2.275rem;
-  font-weight: 560;
-  line-height: 2.5rem;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
   margin-bottom: 20px;
   color: var(--gray12);
   transition: color 0.25s ease;
@@ -279,15 +337,17 @@
 }
 
 .projectHeader {
-  font-size: 2.25rem;
-  font-weight: 620;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
   color: var(--gray12);
   transition: color 0.25s ease;
 }
 
 .goodsHeader {
-  font-size: 1.75rem;
-  font-weight: 580;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
   color: var(--gray12);
   transition: color 0.25s ease;
 }
@@ -348,16 +408,19 @@
 
 .list {
   padding: 0px;
-  margin-top: 3rem;
+  margin-top: 2.5rem;
+  list-style: none;
 }
 
+/* The intro under each page title: a large, quiet lead. */
 .description {
-  font-weight: 390;
-  padding: 0.125rem;
-  line-height: 1.68;
-  font-size: var(--font-l);
-  color: var(--gray12);
-  transition: color 0.25s ease;
+  max-width: 38rem;
+  font-weight: 420;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  font-size: var(--text-lg);
+  color: var(--gray11);
+  text-wrap: pretty;
 }
 
 .description p {
@@ -365,20 +428,19 @@
 }
 
 .tileTitle {
-  font-weight: 390;
-  letter-spacing: 0.1px;
-  line-height: 1.1;
-  font-size: var(--font-l);
+  font-weight: 580;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  font-size: var(--text-base);
   color: var(--gray12);
-  transition: color 0.25s ease;
+  text-wrap: balance;
 }
 
 .tileContent {
-  margin-top: 0.25rem;
-  font-size: var(--font-m);
-  color: var(--gray10);
-  line-height: 1.4;
-  transition: color 0.25s ease;
+  margin-top: 0.375rem;
+  font-size: var(--text-sm);
+  color: var(--gray11);
+  line-height: 1.45;
 }
 
 .read p,
@@ -395,12 +457,12 @@
 
 .read h2 {
   margin-top: 3.5rem;
-  font-size: 1.25rem;
-  line-height: 170%;
-  font-weight: 540;
+  font-size: var(--text-xl);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-heading);
+  font-weight: 600;
   color: var(--gray12);
-  margin-bottom: 0.75rem;
-  transition: color 0.25s ease;
+  margin-bottom: 1.25rem;
 }
 
 .read h3 {
@@ -483,20 +545,22 @@
 }
 
 .grid {
-  padding-left: 0px;
+  list-style: none;
+  padding: 0;
   display: grid;
-  grid-template-columns: 50% 50%;
-  grid-row: auto auto;
-  grid-column-gap: 1rem;
-  grid-row-gap: 1rem;
-  margin: 3rem 0;
-  justify-content: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0;
+}
+.wide .grid {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
 }
 
 @media screen and (max-width: 700px) {
-  .grid {
-    margin: 3rem -0.1rem;
-    grid-template-columns: 100%;
+  .grid,
+  .wide .grid {
+    margin: 2rem 0;
+    grid-template-columns: 1fr;
   }
 }
 
@@ -566,9 +630,8 @@
 }
 
 .divider {
-  border-top: 1.5px solid var(--gray3);
-  margin: 4rem 0rem 2rem;
-  transition: border 0.25s ease;
+  border-top: 1px solid var(--hairline);
+  margin: 4.5rem 0 2rem;
 }
 
 .icon {
@@ -637,17 +700,23 @@
   flex-direction: row;
   align-items: center;
   flex-wrap: nowrap;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 .settingButton {
-  margin-right: 0px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 4px;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-pill);
   cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
 }
 
 .settingButton:hover,
@@ -655,32 +724,39 @@
   background-color: var(--gray3);
 }
 
+/* Filters: a frosted segmented control that sticks to the top as you scroll. */
 .tabBar {
   width: 100%;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: nowrap;
+  gap: 0.5rem;
   position: sticky;
-  top: -32px;
-  height: 43px;
+  top: -1.25rem;
   z-index: 2;
-  background-color: var(--bg);
-
-  transition: background-color 0.2s ease;
-  border-bottom: solid 1px var(--tabBorder);
-  box-sizing: border-box;
-  transition: border 0.25s ease;
-  margin-bottom: 1.5rem;
+  padding: 0.3125rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 0.5px solid var(--hairline-strong);
+  box-shadow: var(--shadow-1);
+}
+@media (max-width: 700px) {
+  .tabBar {
+    /* Below the small title bar (topBar.js) once it has appeared. */
+    top: calc(3.25rem + env(safe-area-inset-top, 0px));
+  }
 }
 
 .emptyState {
   padding: 3rem;
-  font-size: var(--font-m);
+  font-size: var(--text-sm);
   color: var(--gray11);
-  border-radius: 6px;
-  border: 1px solid var(--gray3);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--hairline-strong);
   display: flex;
   justify-content: center;
 }
@@ -708,46 +784,49 @@
 }
 
 .tab {
-  padding: 14px 0px 10px 0px;
-  font-size: var(--font-m);
-  position: static;
-  height: 44px;
-  box-sizing: border-box;
-  transition: all 0.1s ease;
-  line-height: 1;
-  color: var(--gray10);
-  background: transparent;
-  border: none;
-  border-bottom: solid 3px transparent;
-  min-width: 1.75rem;
-  margin-right: 0.875rem;
+  appearance: none;
   flex-shrink: 0;
+  height: 2.25rem;
+  padding: 0 0.9375rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  color: var(--gray11);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    scale var(--dur-fast) var(--ease-spring);
 }
 
+/* Kind Words: quote cards in a masonry layout (CSS columns). */
 .flexGrid {
-  display: grid;
-  margin-top: 3.5rem;
-  gap: 1.7rem;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-top: 2.5rem;
+  columns: 3 18rem;
+  column-gap: 1rem;
+}
+.flexGrid > * {
+  break-inside: avoid;
+  margin-bottom: 1rem;
 }
 
 .tweetLink {
-  font-size: 12px !important;
+  font-size: var(--text-xs) !important;
   color: var(--gray12);
 }
 
 .tab:hover {
   color: var(--gray12);
+  background: var(--gray3);
   cursor: pointer;
 }
 
 .tab:active {
-  transform: scaleX(0.975) scaleY(0.975) translateY(0.25px);
+  scale: 0.96;
 }
 
 .tab[aria-selected="true"] {
-  color: var(--gray12);
-  border-bottom: solid 3px var(--gray12);
+  color: var(--bg);
+  background: var(--gray12);
 }
 
 .imageBg {
@@ -842,36 +921,6 @@
   transition: border 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.secondaryButton {
-  background-color: var(--linkContainerBgHover);
-  border: 1px solid var(--gray5);
-  padding: 0.5rem 0.75rem;
-  border-radius: 5px;
-  transition: border 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-  font-weight: 480;
-  color: var(--gray12);
-  font-size: var(--font-m);
-}
-
-.secondaryButton:hover {
-  background-color: var(--linkContainerBorderHover);
-}
-
-.primaryButton {
-  background-color: var(--gray12);
-  color: var(--gray1);
-  padding: 0.5rem 0.75rem;
-  border-radius: 5px;
-  transition: opacity 0.15s ease;
-  font-weight: 480;
-  font-size: var(--font-m);
-}
-
-.primaryButton:hover {
-  opacity: 0.85;
-  background-color: var(--gray12);
-}
-
 .popover {
   border-radius: 5px;
   padding: 12px 12px;
@@ -912,8 +961,8 @@
 }
 
 .tooltip {
-  border-radius: 5px;
-  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  padding: 6px 8px 6px 10px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -921,9 +970,36 @@
   line-height: 1;
   color: var(--gray11);
   background-color: var(--modalBg);
-  box-shadow: hsl(206 22% 7% / 80%) 0px 10px 38px -10px,
-    hsl(206 22% 7% / 50%) 0px 10px 20px -15px;
+  border: 0.5px solid var(--hairline);
+  box-shadow: var(--shadow-3);
   z-index: 999;
+}
+
+/* A keyboard key: the 1–0 shortcuts in the sidebar and their tooltips. */
+.keycap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem 1px;
+  font: 500 0.6875rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--gray10);
+  background: var(--tabbg);
+  border: 0.5px solid var(--hairline-strong);
+  border-radius: var(--radius-xs);
+  /* The key's lower lip, so it reads as something you can press. */
+  box-shadow: inset 0 -1.5px 0 var(--hairline-strong);
+  transition: color var(--dur) ease, background-color var(--dur) ease,
+    box-shadow var(--dur-fast) ease, translate var(--dur-fast) var(--ease-out);
+}
+.keycap[data-pressed] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: none;
+  translate: 0 1px;
+  transition-duration: 60ms;
 }
 
 .tooltipLarge {
@@ -1022,17 +1098,35 @@
     position: static;
     width: auto;
     border-radius: 0px;
-    padding: 0rem 1.25rem calc(6rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: none;
+    min-height: 100dvh;
+    padding: env(safe-area-inset-top, 0px) max(1.25rem, env(safe-area-inset-right, 0px))
+      calc(6.5rem + env(safe-area-inset-bottom, 0px))
+      max(1.25rem, env(safe-area-inset-left, 0px));
     order: 1;
     flex-grow: 1;
     margin-left: 0rem;
-    overflow: auto;
+    /* The page itself scrolls on phones, so don't make the panel a scroll
+       container: that would break sticky filters and scroll animations. */
+    overflow: visible;
+    overflow-x: clip;
     margin: 0rem;
     height: auto;
   }
 
   .header {
     font-size: 2.5rem;
+  }
+
+  /* Large title: fades and settles as it scrolls up under the small title bar
+     (topBar.js). Without scroll-driven animations it simply scrolls away. */
+  @supports (animation-timeline: scroll()) {
+    .header {
+      transform-origin: left bottom;
+      animation: large-title-out linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 1.5rem 6rem;
+    }
   }
 
   .readTitle {
@@ -1071,4 +1165,83 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+@keyframes large-title-out {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* ---------- Scroll reveals ----------
+   Cards and rows rise in as they scroll into view. Pure CSS: a view timeline
+   per item. Anything already on screen when the page loads is past its range,
+   so it simply shows. Skipped for reduced motion and older browsers. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .grid > *,
+    .projectGrid > *,
+    .flexGrid > *,
+    .list > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+    scale: 0.97;
+  }
+}
+
+/* ---------- Pill buttons ----------
+   Solid (primary) and glass (secondary). Used on Home, the 404 and articles. */
+.primaryButton,
+.secondaryButton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-pill);
+  font: 500 var(--text-sm) / 1 var(--font-sans);
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background-color var(--dur) ease, border-color var(--dur) ease,
+    color var(--dur) ease, scale var(--dur-fast) var(--ease-spring);
+}
+.primaryButton {
+  color: var(--bg);
+  background: var(--gray12);
+  border: 1px solid var(--gray12);
+}
+.primaryButton span {
+  transition: translate var(--dur) var(--ease-spring);
+}
+.primaryButton:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.primaryButton:hover span {
+  translate: 3px 0;
+}
+.secondaryButton {
+  color: var(--gray12);
+  background: color-mix(in oklch, var(--bg) 60%, transparent);
+  border: 1px solid var(--hairline-strong);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.secondaryButton:hover {
+  border-color: var(--gray8);
+  background: var(--bg);
+}
+.primaryButton:active,
+.secondaryButton:active {
+  scale: 0.96;
 }

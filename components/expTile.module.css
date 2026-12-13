@@ -39,7 +39,7 @@
 }
 
 .type {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 390;
   color: var(--gray11);
 }

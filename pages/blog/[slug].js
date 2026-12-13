@@ -1,53 +1,132 @@
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/cjs/styles/prism";
 import React from "react";
-import styles from "../../pages/blog/index.module.css"
+import styles from "../../pages/blog/index.module.css";
+import tile from "../../components/tiles/blogTile.module.css";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { request } from "../../lib/datocms";
-import { Image, renderRule, StructuredText, renderMetaTags } from "react-datocms"
+import { Image, renderRule, StructuredText } from "react-datocms";
+import NextImage from "next/image";
 import util from "../../styles/util.module.css";
-import { isCode, isHeading } from 'datocms-structured-text-utils';
+import { isCode, isHeading } from "datocms-structured-text-utils";
 import Head from "next/head";
 import Link from "next/link";
 import authorImage from "../../public/me/adam-durrant.jpg";
-import LinkIcon from "../../public/feather/link-2.svg";
 import toast from "react-hot-toast";
+import { openContact } from "../../components/contact";
 
-
-const CodeBlock = ({ language, codestring }) => {
-  return (
-    <SyntaxHighlighter language={language} style={vscDarkPlus} PreTag='div'>
-      {codestring}
-    </SyntaxHighlighter>
+const copy = (text) =>
+  navigator.clipboard.writeText(text).then(
+    () => toast("Copied to clipboard"),
+    () => toast("Copy failed")
   );
+
+// Friendlier names for the code block header.
+const LANGUAGES = {
+  js: "JavaScript",
+  javascript: "JavaScript",
+  jsx: "JSX",
+  ts: "TypeScript",
+  typescript: "TypeScript",
+  bash: "Terminal",
+  shell: "Terminal",
+  sh: "Terminal",
+  zsh: "Terminal",
+  css: "CSS",
+  scss: "SCSS",
+  html: "HTML",
+  json: "JSON",
+  php: "PHP",
 };
+
+// Code: a dark window with the language and a copy button along the top.
+const CodeBlock = ({ language, code }) => (
+  <figure className={styles.codeBlock}>
+    <figcaption className={styles.codeHeader}>
+      <span className={styles.codeDots} aria-hidden='true' />
+      <span className={styles.codeLang}>
+        {LANGUAGES[language] || (language ? language.toUpperCase() : "Code")}
+      </span>
+      <button
+        type='button'
+        className={styles.codeCopy}
+        onClick={() => copy(code)}
+      >
+        Copy
+      </button>
+    </figcaption>
+    <SyntaxHighlighter
+      language={language}
+      style={vscDarkPlus}
+      PreTag='div'
+      wrapLongLines
+      customStyle={{
+        margin: 0,
+        padding: "1rem 1.25rem 1.25rem",
+        background: "transparent",
+        fontSize: "0.8125rem",
+        lineHeight: 1.7,
+      }}
+    >
+      {code}
+    </SyntaxHighlighter>
+  </figure>
+);
 
 function readingTime(body) {
   const contentString = JSON.stringify(body);
-  const wordsPerMinute = 220
+  const wordsPerMinute = 220;
   const cleanText = contentString.replace(/<\/?[^>]+(>|$)/g, "");
-  const noOfWords = cleanText.split(/\s/g).length
-  const minutes = noOfWords / wordsPerMinute
-  const readTime = Math.ceil(minutes)
-  return `${readTime} minute read`
+  const noOfWords = cleanText.split(/\s/g).length;
+  return `${Math.ceil(noOfWords / wordsPerMinute)} min read`;
 }
 
 function formatDate(dateString) {
-  const options = { year: 'numeric', month: 'long', day: 'numeric' };
-  const formattedDate = new Date(dateString).toLocaleDateString('en-US', options);
-  return formattedDate;
+  return new Date(dateString).toLocaleDateString("en-GB", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }
 
-export default function Blogpost(props) {
+// Heading anchors. The id uses the heading's own text runs (as it always has,
+// so links people have shared keep working); the label uses all of its text.
+const headingId = (node) =>
+  node.children
+    .map((child) => child.value || "")
+    .join("")
+    .toLowerCase()
+    .replace(/[^\w]+/g, "-");
+const textOf = (node) =>
+  node.value ?? (node.children || []).map(textOf).join("");
 
-  const { postData } = props;
+// "On this page": the post's h2s and h3s. Posts that only use h3s list those.
+function contentsOf(body) {
+  const headings = body.filter(
+    (n) => n.type === "heading" && (n.level === 2 || n.level === 3)
+  );
+  const top = headings.some((n) => n.level === 2) ? 2 : 3;
+  return headings.map((n) => ({
+    id: headingId(n),
+    label: textOf(n),
+    sub: n.level > top,
+  }));
+}
 
-  let body = postData.body.value.document.children;
+export default function Blogpost({ postData, more = [] }) {
+  const body = postData.body.value.document.children;
+  const contents = contentsOf(body);
+  const showContents = contents.length >= 3;
+  const categories = []
+    .concat(postData.category || [])
+    .map((c) => c && c.name)
+    .filter(Boolean);
+  const cover = postData.featuredImage?.responsiveImage;
 
   return (
     <>
       <Head>
-        <title>{postData.title} | ADurrant</title>
+        <title>{`${postData.title} | ADurrant`}</title>
         <meta name='description' content={postData.excerpt} />
         <meta property='og:title' content={postData.title} />
         <meta property='og:description' content={postData.excerpt} />
@@ -56,128 +135,199 @@ export default function Blogpost(props) {
       </Head>
 
       <article className={util.page}>
+        {/* Reading progress: a thin accent line driven by scrolling (CSS only). */}
+        <div className={styles.progress} aria-hidden='true' />
 
-        <div style={{ maxWidth: "50rem" }} className={util.pageColumn}>
+        <div className={util.pageColumn + " " + styles.column}>
+          <header className={styles.articleHeader}>
+            <Link scroll={false} href='/blog' className={styles.back}>
+              <span aria-hidden='true'>←</span> Writing
+            </Link>
 
-          <div className={styles.breadcrumb}>
-            <Link scroll={false} href='/blog'>Blog</Link><span className={styles.crumbSpacer}>&gt;</span><p className={styles.crumbTitle}>{postData.title}</p>
-          </div>
+            <p className={styles.kicker}>
+              {categories.map((c) => (
+                <span key={c} className={styles.category}>
+                  {c}
+                </span>
+              ))}
+              <span>{readingTime(body)}</span>
+            </p>
 
-          <section className={styles.headerGroup}>
+            <h1 className={styles.title}>{postData.title}</h1>
+            <p className={styles.excerpt}>{postData.excerpt}</p>
 
-            <div className={styles.header}>
-              <div className={styles.readTimeWrapper} style={{ marginRight: "10px" }}>
-                <p className={styles.readTime}>{readingTime(body)}</p>
+            <div className={styles.byline}>
+              <NextImage
+                src={authorImage}
+                alt=''
+                width={44}
+                height={44}
+                className={styles.avatar}
+              />
+              <div className={styles.bylineText}>
+                <span className={styles.authorName}>Adam Durrant</span>
+                <span className={styles.bylineMeta}>
+                  <time dateTime={postData.publishDate}>
+                    {formatDate(postData.publishDate)}
+                  </time>
+                  <span aria-hidden='true'> · </span>
+                  <a href='https://twitter.com/AdamDDurrant'>@adamddurrant</a>
+                </span>
               </div>
-              <h1 style={{ textAlign: "left" }} className={util.blogHeader}>
-                {postData.title}
-              </h1>
-              <p className={styles.excerpt}>{postData.excerpt}</p>
             </div>
+          </header>
 
-            <div className={util.flexColumn + " " + styles.metaData}>
-              <div className={util.flexRow + " " + styles.authorWrapper}>
-                <div style={{ marginRight: "10px" }}>
-                  <Image data={authorImage} style={{ borderRadius: "100px", width: "40px", height: "40px" }} />
-                </div>
-                <div>
-                  <p className={styles.authorName}>By Adam Durrant</p>
-                  <a
-                    className={util.tweetLink}
-                    style={{ fontSize: "12px" }}
-                    href='https://twitter.com/AdamDDurrant'>
-                    @adamddurrant
-                  </a>
-                </div>
-              </div>
-              <p className={styles.publishDate}>Published: {formatDate(postData.publishDate)}</p>
-              {/* <p style={{ marginTop: "10px" }} className={styles.updateDate}>Updated: {formatDate(postData._updatedAt)}</p> */}
-            </div>
+          {cover ? (
+            <figure className={styles.cover}>
+              <Image data={cover} priority />
+            </figure>
+          ) : null}
 
-          </section>
+          <div
+            className={
+              styles.layout + (showContents ? " " + styles.hasContents : "")
+            }
+          >
+            <div className={styles.layoutGrid}>
+              {showContents ? (
+                <nav className={styles.contents} aria-label='On this page'>
+                  <p className={styles.contentsTitle}>On this page</p>
+                  <ol>
+                    {contents.map((h) => (
+                      <li key={h.id} className={h.sub ? styles.sub : undefined}>
+                        <a href={"#" + h.id}>{h.label}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              ) : null}
 
-          <section id="blog-body" style={{ maxWidth: "40rem", marginLeft: "auto", marginRight: "auto" }} className={util.body}>
-            <StructuredText data={postData.body}
-              renderBlock={({ record }) => {
-                switch (record.__typename) {
-                  case "ImageRecord":
-                    return (
-                      <div className={styles.blog_inlineImage}>
-                        <Image data={record.image.responsiveImage} />
-                      </div>
-                    )
-                  default:
-                    return null;
-                }
-              }
-              }
-              customNodeRules={[
-                renderRule(isCode, ({ node, key }) => (
-                  <div key={key} className={styles.codeBlock}>
-                    <CodeBlock key={key} codestring={node.code} language={node.language}>
-                      {node.code}
-                    </CodeBlock>
-                  </div>
-                )),
-                renderRule(isHeading, ({ node, children, key }) => {
-                  const text = node.children.map((child) => child.value || '').join('');
-                  const id = text.toLowerCase().replace(/[^\w]+/g, '-');
-
-                  const copyLink = () => {
-                    const url = `${window.location.origin}${window.location.pathname}#${id}`;
-                    navigator.clipboard.writeText(url).then(
-                      function () {
-                        toast("Copied to clipboard");
-                      },
-                      function () {
-                        toast("Copy failed");
+              <section
+                id='blog-body'
+                className={util.body + " " + styles.prose}
+              >
+                <StructuredText
+                  data={postData.body}
+                  renderBlock={({ record }) => {
+                    switch (record.__typename) {
+                      case "ImageRecord": {
+                        const img = record.image.responsiveImage;
+                        return (
+                          <figure className={styles.figure}>
+                            <Image data={img} />
+                            {img.title ? <figcaption>{img.title}</figcaption> : null}
+                          </figure>
+                        );
                       }
-                    );
-                  };
-
-                  return React.createElement(
-                    `h${node.level}`,
-                    { key, id, className: styles.headingWithLink },
-                    <>
-                      {children}
-                      <Tooltip.Provider delayDuration={500}>
-                        <Tooltip.Root>
-                          <Tooltip.Trigger asChild>
-                            <div
-                              onClick={copyLink}
-                              className={styles.copyButton}
-                              aria-label="Copy link to this section"
-                            >
-                              <Image data={LinkIcon} className={styles.copyButtonIcon} />
-                            </div>
-                          </Tooltip.Trigger>
-
-                          <Tooltip.Content className={util.tooltip}>
-                            <span>Copy link to this section</span>
-                            <Tooltip.Arrow className={util.arrow} />
-                          </Tooltip.Content>
-                        </Tooltip.Root>
-                      </Tooltip.Provider>
-                    </>
-                  );
-                }),
-              ]}
-            />
-
-          </section>
-
-        </div>
-
-        <Link legacyBehavior scroll={false} href='/blog'>
-          <div className={util.buttonPadding}>
-            <a className={util.backButton}> ← &nbsp; Back to blog</a>
+                      default:
+                        return null;
+                    }
+                  }}
+                  customNodeRules={[
+                    renderRule(isCode, ({ node, key }) => (
+                      <CodeBlock key={key} code={node.code} language={node.language} />
+                    )),
+                    renderRule(isHeading, ({ node, children, key }) => {
+                      const id = headingId(node);
+                      const copyLink = () =>
+                        copy(`${window.location.origin}${window.location.pathname}#${id}`);
+                      return React.createElement(
+                        `h${node.level}`,
+                        { key, id, className: styles.headingWithLink },
+                        <>
+                          {children}
+                          <Tooltip.Provider delayDuration={500}>
+                            <Tooltip.Root>
+                              <Tooltip.Trigger asChild>
+                                <button
+                                  type='button'
+                                  onClick={copyLink}
+                                  className={styles.copyButton}
+                                  aria-label='Copy link to this section'
+                                />
+                              </Tooltip.Trigger>
+                              <Tooltip.Content className={util.tooltip}>
+                                <span>Copy link to this section</span>
+                                <Tooltip.Arrow className={util.arrow} />
+                              </Tooltip.Content>
+                            </Tooltip.Root>
+                          </Tooltip.Provider>
+                        </>
+                      );
+                    }),
+                  ]}
+                />
+              </section>
+            </div>
           </div>
-        </Link>
 
+          <footer className={styles.articleEnd}>
+            <div className={styles.authorCard}>
+              <NextImage
+                src={authorImage}
+                alt=''
+                width={64}
+                height={64}
+                className={styles.authorCardAvatar}
+              />
+              <div>
+                <p className={styles.authorCardLabel}>Written by</p>
+                <p className={styles.authorCardName}>Adam Durrant</p>
+                <p className={styles.authorCardBio}>
+                  Former SEO consultant turned full-stack developer. I write
+                  about the things I learn along the way.
+                </p>
+                <div className={styles.authorCardActions}>
+                  <Link href='/about' className={util.primaryButton}>
+                    More about me <span aria-hidden='true'>→</span>
+                  </Link>
+                  <button
+                    type='button'
+                    className={util.secondaryButton}
+                    onClick={openContact}
+                  >
+                    Get in touch
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {more.length ? (
+              <section className={styles.more} aria-labelledby='keep-reading'>
+                <div className={styles.moreHead}>
+                  <h2 id='keep-reading'>Keep reading</h2>
+                  <Link scroll={false} href='/blog' className={styles.moreAll}>
+                    All writing <span aria-hidden='true'>→</span>
+                  </Link>
+                </div>
+                <ul className={styles.moreGrid}>
+                  {more.map((post) => (
+                    <li key={post.slug}>
+                      <Link href={`/blog/${post.slug}`} className={tile.container}>
+                        {post.featuredImage?.responsiveImage ? (
+                          <div className={tile.media}>
+                            <Image
+                              data={post.featuredImage.responsiveImage}
+                              className={tile.image}
+                            />
+                          </div>
+                        ) : null}
+                        <div className={tile.stack}>
+                          <h3 className={util.tileTitle}>{post.title}</h3>
+                          <p className={tile.content}>{post.excerpt}</p>
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </footer>
+        </div>
       </article>
     </>
   );
-};
+}
 
 const PATHS_QUERY = ` 
 query Paths {
@@ -265,16 +415,49 @@ query singlePost($slug: String) {
 }
 `;
 
-export const getStaticProps = async ({ params }) => {
+// "Keep reading": the next two posts after this one, newest first, wrapping
+// round to the start.
+const MORE_QUERY = `
+query MorePosts {
+  allPosts(orderBy: publishDate_DESC) {
+    slug
+    title
+    excerpt
+    featuredImage {
+      responsiveImage {
+        alt
+        width
+        webpSrcSet
+        title
+        srcSet
+        src
+        sizes
+        height
+        bgColor
+        base64
+        aspectRatio
+      }
+    }
+  }
+}
+`;
 
-  const postQuery = await request({
-    query: POST_QUERY,
-    variables: { slug: params.slug },
-  });
+export const getStaticProps = async ({ params }) => {
+  const [postQuery, all] = await Promise.all([
+    request({ query: POST_QUERY, variables: { slug: params.slug } }),
+    request({ query: MORE_QUERY }),
+  ]);
+
+  const posts = all.allPosts;
+  const at = posts.findIndex((p) => p.slug === params.slug);
+  const more = [1, 2]
+    .map((step) => posts[(at + step) % posts.length])
+    .filter((p, i, list) => p && p.slug !== params.slug && list.indexOf(p) === i);
 
   return {
     props: {
       postData: postQuery.post,
+      more,
     },
   };
 }

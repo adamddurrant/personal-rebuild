@@ -1,36 +1,37 @@
 import styles from "../components/contact.module.css";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import util from "../styles/util.module.css";
 import ContactContent from "./contactContent";
-import * as Tooltip from "@radix-ui/react-tooltip";
 import LocalTime from "./localTime";
+import useShortcut from "./useShortcut";
+import { ShortcutHint, usePressed } from "./navLink";
+
+// Anything can open the contact dialog with: openContact()
+export const openContact = () => window.dispatchEvent(new Event("open-contact"));
 
 export default function Contact({ svg, label, shortcut }) {
-  var time = 0;
+  const [open, setOpen] = useState(false);
+  const [pressed, press] = usePressed();
 
-  useEffect(() => {
-    setInterval(function () {
-      time++;
-    }, 200);
-  }, []);
-
-  useEffect(() => {
-    document.addEventListener("keypress", function (event) {
-      if (event.key === shortcut && time > 1) {
-        document.getElementById("contactTrigger").click();
-        time = 0;
-      }
-    });
+  useShortcut(shortcut, () => {
+    press();
+    setOpen(true);
   });
 
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener("open-contact", show);
+    return () => window.removeEventListener("open-contact", show);
+  }, []);
+
   return (
-    <Dialog.Root>
-      <Dialog.Trigger asChild id="contactTrigger">
-        <div className={styles.item}>
-          <div className={styles.left}>
-            <div className={util.icon}>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger asChild>
+        <button type='button' className={styles.item}>
+          <span className={styles.left}>
+            <span className={util.icon}>
               <Image
                 className={"iconInvert"}
                 priority
@@ -38,32 +39,13 @@ export default function Contact({ svg, label, shortcut }) {
                 height={66}
                 width={66}
                 style={{ maxWidth: "100%", maxHeight: "100%" }}
-                alt={label}
+                alt=''
               />
-            </div>
-
-            <p className={styles.label}>{label}</p>
-          </div>
-          {shortcut ? (
-            <Tooltip.Provider delayDuration={500}>
-              <Tooltip.Root>
-                <Tooltip.Trigger asChild>
-                  <div className={styles.shortcut}>
-                    <span className={styles.shortcutText}>{shortcut}</span>
-                  </div>
-                </Tooltip.Trigger>
-
-                <Tooltip.Content className={util.tooltip}>
-                  <span style={{ marginRight: "4px" }}>Press</span>
-                  <div className={styles.shortcut}>
-                    <span className={styles.shortcutText}>{shortcut}</span>
-                  </div>
-                  <Tooltip.Arrow className={styles.arrow} />
-                </Tooltip.Content>
-              </Tooltip.Root>
-            </Tooltip.Provider>
-          ) : null}
-        </div>
+            </span>
+            <span className={styles.label}>{label}</span>
+          </span>
+          {shortcut ? <ShortcutHint shortcut={shortcut} pressed={pressed} /> : null}
+        </button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className={styles.overlay} />

@@ -36,10 +36,10 @@ export default function Projects() {
       </Head>
 
       <main id='projectsPage' className={util.page}>
-        <div className={util.pageColumn}>
+        <div className={util.pageColumn + " " + util.wide}>
           <h1 className={util.header}>Projects</h1>
           <p className={util.description}>{description}</p>
-          <ul className={util.list}>
+          <ul className={util.projectGrid}>
             <ProjectTile
               image='selectle'
               title='Selectle: Wordle for CSS Selectors'
@@ -87,14 +87,6 @@ export default function Projects() {
               type='Chrome Extension · JavaScript · Side Project'
               date='2023-06-09'
               url='https://chrome.google.com/webstore/detail/px-to-rem-to-px-converter/alofjjmmmhlmapihldheanofnbfdmbop'
-            />
-            <ProjectTile
-              image='zoe'
-              title='ZOE Library Reimagined'
-              content='A redesign and build of the ZOE blog subfolder. Built to help me learn an epic combo: Nextjs + DatoCMS.'
-              type='Nextjs · DatoCMS · Tailwind · Side Project'
-              date='2023-01-01'
-              url='https://github.com/adamddurrant/zoe-clone'
             />
             <ProjectTile
               image='seotweets'
