@@ -67,7 +67,7 @@ const tips = [
   {
     id: "seeReviews",
     text: "I am fortunate to have worked with some inspiring people and rockstar brands.",
-    ctaText: "Read what they have to say",
+    ctaText: "Read reviews",
     ctaLink: "/testimonials",
   },
   {
