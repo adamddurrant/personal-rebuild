@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./logo.module.css";
 
 // The bolt from the favicon and app icon, drawn path (not an image) so it can
@@ -17,17 +18,64 @@ export function LogoMark({ className = "" }) {
   );
 }
 
+const ROLE = "Full-stack developer";
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>{}_-+*";
+
+// The role "decodes": random characters settle into the real text from left
+// to right, like a terminal. It runs once just after the bolt strikes in, and
+// again on hover. Monospaced, so nothing shifts while it runs. Skipped for
+// people who prefer reduced motion.
+function useDecode(text) {
+  const [shown, setShown] = useState(text);
+  const timer = useRef(null);
+
+  const run = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clearInterval(timer.current);
+    const frames = 22;
+    let frame = 0;
+    timer.current = setInterval(() => {
+      frame++;
+      const settled = Math.floor((frame / frames) * text.length);
+      setShown(
+        [...text]
+          .map((ch, i) =>
+            i < settled || ch === " " ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]
+          )
+          .join("")
+      );
+      if (frame >= frames) {
+        clearInterval(timer.current);
+        setShown(text);
+      }
+    }, 28);
+  }, [text]);
+
+  useEffect(() => {
+    const start = setTimeout(run, 700);
+    return () => {
+      clearTimeout(start);
+      clearInterval(timer.current);
+    };
+  }, [run]);
+
+  return [shown, run];
+}
+
 export default function Logo() {
+  const [role, decode] = useDecode(ROLE);
   return (
     <Link
       href='/'
       className={styles.logo}
-      aria-label='Adam Durrant, home'
+      aria-label={`Adam Durrant, ${ROLE.toLowerCase()}. Home`}
+      onMouseEnter={decode}
+      onFocus={decode}
     >
       <LogoMark />
-      <span className={styles.word}>
+      <span className={styles.word} aria-hidden='true'>
         <span className={styles.name}>Adam Durrant</span>
-        <span className={styles.role}>Full-stack developer</span>
+        <span className={styles.role}>{role}</span>
       </span>
     </Link>
   );

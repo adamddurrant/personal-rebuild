@@ -73,7 +73,7 @@
 /* Keycaps get a little clearer on the row you're pointing at. */
 .item:hover :global(kbd),
 .item[aria-current="page"] :global(kbd) {
-  color: var(--gray11);
+  color: var(--gray12);
 }
 .logoIcon {
   border-radius: 3.5px;
