@@ -1,84 +1,157 @@
-.mainText {
-  font-size: var(--font-l);
-  margin-bottom: 4px;
+/* The ways to reach me (components/contactContent.js): one rounded group of
+   link rows, each an icon tile, a label over a detail, and the ↗ arrow.
+   Pointing at a row lifts it and warms the icon and arrow to the accent. */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0.3125rem;
+  display: grid;
+  /* minmax(0, …) so a long detail can't widen the rows past the list. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.125rem;
+  container-type: inline-size;
+  border-radius: var(--radius-lg);
+  background: var(--gray2);
+  box-shadow: 0 0 0 0.5px var(--hairline-strong);
 }
-.subText {
+
+.item {
+  position: relative;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+  padding: 0.625rem 0.75rem 0.625rem 0.625rem;
+  border-radius: calc(var(--radius-lg) - 0.3125rem);
   color: var(--gray11);
-  font-size: var(--font-m);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur) ease, scale var(--dur-fast) var(--ease-spring);
 }
-.buttonPair {
-  border: 1px solid var(--gray4);
-  display: flex;
-  flex-direction: row;
-  border-radius: 5px;
-  transition: border 0.2s ease;
+.link:hover {
+  background: color-mix(in oklch, var(--gray12) 5%, transparent);
 }
-
-.rightBorder {
-  border-right: 1px solid var(--gray4);
-  transition: background-color 0.2s ease, border 0.2s ease;
+.link:active {
+  scale: 0.985;
 }
 
-.textButton {
-  padding: 0.5rem 0.5rem;
-  background-color: transparent;
-  border: none;
-  transition: background-color 0.2s ease;
+/* A small raised tile for the icon. */
+.iconTile {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 0.75rem;
+  color: var(--gray11);
+  background: var(--modalBg);
+  box-shadow: 0 0 0 0.5px var(--hairline-strong), var(--shadow-1);
+  transition: color var(--dur) ease, background-color var(--dur) ease;
+}
+.iconTile svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.link:hover .iconTile,
+.link:focus-visible .iconTile {
+  color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 8%, var(--modalBg));
+}
+
+.text {
+  display: grid;
+  gap: 0.0625rem;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--gray12);
+}
+/* Details wrap rather than truncate: the email is the one people need to
+   read in full (it breaks after the @ on narrow screens). */
+.detail {
+  text-wrap: pretty;
+  font-size: var(--text-xs);
+  color: var(--gray10);
+}
+
+/* ---------- Copy, on the email row ----------
+   A sibling of the row's link (a button can't sit inside a link), placed
+   just before its arrow. The text leaves room for it. */
+.hasCopy .text {
+  padding-right: 4.25rem;
+}
+.copy {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  right: 2.75rem;
+  translate: 0 -50%;
+  min-width: 3.75rem;
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--hairline-strong);
+  background: var(--modalBg);
+  box-shadow: var(--shadow-1);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  color: var(--gray11);
   cursor: pointer;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  border-radius: 6px;
-  margin-right: -0.45rem;
-  margin-left: 0.5rem;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) ease, border-color var(--dur) ease,
+    background-color var(--dur) ease, scale var(--dur-fast) var(--ease-spring);
 }
-.textButton:hover {
-  background-color: var(--gray4);
+.copy:hover {
+  color: var(--gray12);
+  border-color: var(--gray8);
+}
+.copy:active {
+  scale: 0.94;
+}
+.copy[data-copied] {
+  color: var(--accent-strong);
+  border-color: transparent;
+  background: var(--accent-soft);
 }
 
-.row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  padding: 1rem 0rem 1rem;
-  border-bottom: 1px solid var(--gray3);
-  align-items: center;
-  transition: border 0.2s ease;
+/* On the narrowest phones (a 320px screen) the icons give their room to
+   the text, so the email's second line clears the Copy button. */
+@container (width < 20rem) {
+  .iconTile {
+    display: none;
+  }
+  .link {
+    padding-left: 0.875rem;
+  }
 }
-.row:last-child {
-  padding: 1.5rem 0rem 0rem;
 
-  border-bottom: none;
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.flexRow {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-.stack {
-  display: flex;
-  flex-direction: column;
-  width: 13.5rem;
-  margin: 0.75rem 0rem;
-}
-.icon {
-  border-radius: 4px;
-}
-@media (max-width: 700px) {
-  .stack {
-    width: 100%;
+
+@supports (corner-shape: squircle) {
+  .list {
+    corner-shape: squircle;
+    border-radius: calc(var(--radius-lg) * 1.6);
   }
-  .textButton {
-    margin-left: -0.45rem;
-    margin-right: 0.5rem;
+  .link {
+    corner-shape: squircle;
+    border-radius: calc((var(--radius-lg) - 0.3125rem) * 1.6);
   }
-  .row {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem 0rem 1.5rem;
-  }
-  .row:first-child {
-    padding-top: 0rem;
+  .iconTile {
+    corner-shape: squircle;
+    border-radius: 1.125rem;
   }
 }

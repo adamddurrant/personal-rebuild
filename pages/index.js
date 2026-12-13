@@ -16,36 +16,23 @@ import StructuredData from "../components/structuredData";
 import { openContact } from "../components/contact";
 import { LogoMark } from "../components/logo";
 import { formatNow, useNowTime } from "../components/nowTime";
+import NowChip from "../components/nowChip";
 
-// "● 11:18am my time": a small live clock under the greeting.
-// Phones: the logo tile with my local time beside it. (Desktop has the logo
-// in the sidebar and the time chip below instead.) heroScript, below, writes
-// the time in before the first paint (data-now).
+// My local time above the greeting. Desktop: the NowChip. Phones: the logo
+// tile with the time beside it (the sidebar, with the logo, is hidden there).
+// heroScript, below, writes the time in before the first paint (data-now).
 function PhoneStatus() {
   const time = useNowTime();
   return (
     <div className={styles.status}>
       <LogoMark />
       <p className={styles.statusLine}>
-        My local time{" "}
+        My local time:{" "}
         <time className={styles.statusTime} data-now suppressHydrationWarning>
           {time || "\u00a0"}
         </time>
       </p>
     </div>
-  );
-}
-
-function NowChip() {
-  const time = useNowTime();
-  return (
-    <p className={styles.nowChip}>
-      <span className={styles.nowDot} aria-hidden='true' />
-      <span>My local time</span>
-      <time className={styles.nowTime} data-now suppressHydrationWarning>
-        {time || "\u00a0"}
-      </time>
-    </p>
   );
 }
 
@@ -234,7 +221,7 @@ export default function Home({ data, readingList, toolsList, posts }) {
           <header className={styles.hero}>
             <div className={styles.heroGlow} aria-hidden='true' />
             <PhoneStatus />
-            <NowChip />
+            <NowChip className={styles.heroNowChip} />
             {/* The greeting depends on the visitor's hour: the script right
                 after it writes it in before the first paint. */}
             <h1 className={styles.homeGreetingTitle} suppressHydrationWarning>

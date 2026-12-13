@@ -1,10 +1,10 @@
 import styles from "../components/contact.module.css";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import util from "../styles/util.module.css";
 import ContactContent from "./contactContent";
-import LocalTime from "./localTime";
+import NowChip from "./nowChip";
 import useShortcut from "./useShortcut";
 import { ShortcutHint, usePressed } from "./navLink";
 
@@ -14,6 +14,7 @@ export const openContact = () => window.dispatchEvent(new Event("open-contact"))
 export default function Contact({ svg, label, shortcut }) {
   const [open, setOpen] = useState(false);
   const [pressed, press] = usePressed();
+  const content = useRef(null);
 
   useShortcut(shortcut, () => {
     press();
@@ -50,12 +51,28 @@ export default function Contact({ svg, label, shortcut }) {
       <Dialog.Portal>
         <Dialog.Overlay className={styles.overlay} />
         <Dialog.Content
+          ref={content}
           className={styles.content}
-          onOpenAutoFocus={(e) => e.preventDefault()}
+          // Focus the dialog itself rather than its first link, so there's no
+          // focus ring on open but Tab still starts inside, at Close.
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            content.current?.focus();
+          }}
         >
-          <Dialog.Title className={styles.title}>Contact</Dialog.Title>
-          <LocalTime />
-          <ContactContent inModal="true" />
+          <header className={styles.head}>
+            <Dialog.Title className={styles.title}>Contact</Dialog.Title>
+            <Dialog.Close className={styles.close} aria-label='Close'>
+              <svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
+                <path d='M6.5 6.5l11 11M17.5 6.5l-11 11' />
+              </svg>
+            </Dialog.Close>
+          </header>
+          <Dialog.Description className={styles.lead}>
+            Say hello, book a call or find me online.
+          </Dialog.Description>
+          <NowChip className={styles.localTime} />
+          <ContactContent />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

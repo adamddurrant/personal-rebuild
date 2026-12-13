@@ -3,6 +3,7 @@ import GoArrow from "../goArrow";
 import util from "../../styles/util.module.css";
 import Link from "next/link";
 import Image from "next/image";
+import formatDate from "../../lib/formatDate";
 
 export default function Tile({
   internalUrl,
@@ -71,10 +72,7 @@ export default function Tile({
           <div className={util.tags + " " + util.flexRow}></div>
         </div>
         <p className={styles.date}>
-          {new Date(date).toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "short",
-          })}
+          {formatDate(date, { year: "numeric", month: "short" }, "en-US")}
         </p>
       </div>
     </div>

@@ -74,7 +74,6 @@
   }
 }
 
-/* "● My time 11:18am" */
 /* ---------- Phone status: logo tile + my time ----------
    Phones only. Desktop has the logo in the sidebar and the time chip. */
 .status {
@@ -87,7 +86,7 @@
     gap: 0.75rem;
     margin-bottom: 2rem;
   }
-  .hero .nowChip {
+  .hero .heroNowChip {
     display: none;
   }
 }
@@ -101,58 +100,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.nowChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-  white-space: nowrap;
+/* The NowChip (components/nowChip.js) above the greeting, desktop only. */
+.heroNowChip {
   margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
-  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
-  border-radius: var(--radius-pill);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--gray11);
-  background: color-mix(in oklch, var(--bg) 70%, transparent);
-  border: 0.5px solid var(--hairline-strong);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  width: fit-content;
-}
-.nowDot {
-  position: relative;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: oklch(68% 0.17 150);
-}
-.nowDot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: pulse 2.4s ease-out infinite;
-}
-@keyframes pulse {
-  from {
-    opacity: 0.7;
-    scale: 1;
-  }
-  to {
-    opacity: 0;
-    scale: 2.8;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nowDot::after {
-    animation: none;
-  }
-}
-.nowTime {
-  color: var(--gray12);
-  font-variant-numeric: tabular-nums;
-  min-width: 3.5em;
 }
 
 .homeGreetingTitle {

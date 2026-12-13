@@ -1,6 +1,7 @@
 import styles from ".//homeUpdateTile.module.css";
 import GoArrow from "../../goArrow";
 import Image from "next/image";
+import formatDate from "../../../lib/formatDate";
 
 export default function HomeUpdatesTile({
   internalUrl,
@@ -36,10 +37,7 @@ export default function HomeUpdatesTile({
             <span />
           )}
           <time className={styles.date} dateTime={date}>
-            {new Date(date).toLocaleDateString("en-GB", {
-              year: "numeric",
-              month: "short",
-            })}
+            {formatDate(date, { year: "numeric", month: "short" })}
           </time>
         </div>
         <h3 className={styles.title}>

@@ -1,0 +1,56 @@
+/* "● My local time: 4:20pm" (components/nowChip.js). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--gray11);
+  background: color-mix(in oklch, var(--bg) 70%, transparent);
+  border: 0.5px solid var(--hairline-strong);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  width: fit-content;
+}
+
+.dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: oklch(68% 0.17 150);
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot::after {
+    animation: none;
+  }
+}
+
+.time {
+  color: var(--gray12);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5em;
+}

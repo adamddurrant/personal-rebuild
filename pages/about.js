@@ -7,7 +7,7 @@ import ExpTile from "../components/tiles/expTile";
 const { Client } = require("@notionhq/client");
 import Tile from "../components/tiles/tile";
 import SkillsIcon from "../components/skillsIcon";
-import LocalTime from "../components/localTime";
+import NowChip from "../components/nowChip";
 
 export default function About({ data }) {
   useEffect(() => {
@@ -384,7 +384,7 @@ export default function About({ data }) {
               <div className={util.divider}></div>
 
               <h2 id="aboutContact" style={{ margin: "4rem 0rem -0.5rem 0rem" }}>Contact</h2>
-              <LocalTime />
+              <NowChip style={{ margin: "1.25rem 0 1.5rem" }} />
             </div>
             <div className={util.inset} style={{ marginBottom: "4rem" }}>
               <ContactContent />

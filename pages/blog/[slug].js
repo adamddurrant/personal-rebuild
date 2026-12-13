@@ -6,6 +6,7 @@ import styles from "../../pages/blog/index.module.css";
 import tile from "../../components/tiles/blogTile.module.css";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { request } from "../../lib/datocms";
+import formatDate from "../../lib/formatDate";
 import { Image, renderRule, StructuredText } from "react-datocms";
 import NextImage from "next/image";
 import util from "../../styles/util.module.css";
@@ -79,14 +80,6 @@ function readingTime(body) {
   const cleanText = contentString.replace(/<\/?[^>]+(>|$)/g, "");
   const noOfWords = cleanText.split(/\s/g).length;
   return `${Math.ceil(noOfWords / wordsPerMinute)} min read`;
-}
-
-function formatDate(dateString) {
-  return new Date(dateString).toLocaleDateString("en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }
 
 // Heading anchors. The id uses the heading's own text runs (as it always has,
@@ -168,7 +161,7 @@ export default function Blogpost({ postData, more = [] }) {
                 <span className={styles.authorName}>Adam Durrant</span>
                 <span className={styles.bylineMeta}>
                   <time dateTime={postData.publishDate}>
-                    {formatDate(postData.publishDate)}
+                    {formatDate(postData.publishDate, { year: "numeric", month: "long", day: "numeric" })}
                   </time>
                   <span aria-hidden='true'> · </span>
                   <a className={util.textLink} href='https://twitter.com/AdamDDurrant'>@adamddurrant</a>
